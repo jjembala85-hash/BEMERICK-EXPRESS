@@ -113,5 +113,5 @@ On day one of the spike, Claude creates the server with you, in about 30 minutes
 
 ## Records
 
-- Account name (tenancy) and home region are recorded here once created: **tenancy:** _(to fill in)_ · **home region:** _(to fill in)_ · **created:** _(date)_ · **Pay-As-You-Go:** _(yes/no, date)_
+- Account name (tenancy) and home region are recorded here once created: **tenancy:** _(to fill in)_ · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** by 30 Nov 2026 · **Pay-As-You-Go:** _(yes/no, date)_
 - Never write passwords, card details or keys in this file.
