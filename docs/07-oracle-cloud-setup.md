@@ -43,7 +43,7 @@
 
 ## Step 2 · First sign-in
 
-1. Sign in at **https://cloud.oracle.com** with the cloud account name (`bxnews`), then your email and password.
+1. Sign in at **https://cloud.oracle.com** with the cloud account name (`jjembala85`), then your email and password.
 2. Check the region shown at the top right: it should say **South Africa Central (Johannesburg)**.
 
 ## Step 3 · Turn on two-step sign-in (MFA)
@@ -69,7 +69,7 @@ Oracle asks for this at the first sign-in.
 So that we know the same day if anything ever starts to cost money:
 1. Menu ☰ → **Billing & Cost Management** → **Budgets** → **Create Budget**.
 2. **Name:** `bx-zero-cost`.
-   - **Target:** the root compartment (`bxnews`).
+   - **Target:** the root compartment (`jjembala85`).
    - **Schedule:** monthly.
    - **Amount:** **1** (USD).
 3. **Alert rule:**
@@ -113,5 +113,6 @@ On day one of the spike, Claude creates the server with you, in about 30 minutes
 
 ## Records
 
-- Account name (tenancy) and home region are recorded here once created: **tenancy:** _(to fill in)_ · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** by 30 Nov 2026 · **Pay-As-You-Go:** _(yes/no, date)_
+- Account name (tenancy) and home region are recorded here once created: **tenancy:** `jjembala85` · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** by 30 Nov 2026 · **Pay-As-You-Go:** _(yes/no, date)_
+- The tenancy OCID, CSI number and storage namespace are in the console (Tenancy details); they are not secret, but are kept out of this public file.
 - Never write passwords, card details or keys in this file.
