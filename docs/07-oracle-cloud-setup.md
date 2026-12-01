@@ -106,6 +106,7 @@ On day one of the spike, Claude creates the server with you, in about 30 minutes
 | Problem | What to do |
 |---|---|
 | **Card declined / "payment verification failed"** | Ask the bank to allow international online payments; make sure the name and address match the card; no VPN; try a different Visa or Mastercard credit card; wait 24 hours and retry (many people need several attempts) |
+| Upgrade page says **"Add a payment method to upgrade a subscription plan"** and *Upgrade your account* is greyed out | The sign-up card check did not save the card as a payment method. Add the card on the same page (payment method section), wait for the small hold, then *Upgrade your account* becomes clickable |
 | "Error processing transaction" or "account creation failed" after paying | Do not start over many times. Wait a day, then use the chat on oracle.com/cloud/free or email Oracle support with the email you used |
 | Verification email didn't come | Check spam; request it again after 10 minutes |
 | Lost the authenticator phone | Use the saved recovery codes; otherwise contact Oracle support from the sign-in page |
@@ -113,6 +114,6 @@ On day one of the spike, Claude creates the server with you, in about 30 minutes
 
 ## Records
 
-- Account name (tenancy) and home region are recorded here once created: **tenancy:** `jjembala85` · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** by 30 Nov 2026 · **Pay-As-You-Go:** _(yes/no, date)_
+- Account name (tenancy) and home region are recorded here once created: **tenancy:** `jjembala85` · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** by 30 Nov 2026 · **Budget:** `bxnews`, monthly, US$1, root compartment (created by 1 Dec 2026; email alert rule _to confirm_) · **Pay-As-You-Go:** not yet: the console asks to add a payment method first (1 Dec 2026)
 - The tenancy OCID, CSI number and storage namespace are in the console (Tenancy details); they are not secret, but are kept out of this public file.
 - Never write passwords, card details or keys in this file.
