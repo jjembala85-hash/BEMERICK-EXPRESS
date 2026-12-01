@@ -133,9 +133,9 @@ Consent banner → AdSense application · direct ad slots + `/advertise` rate ca
 |------|------|
 | ✅ 20 Nov: several live streams by section (D-043); direct ads managed by admins with daily view/click reports, banner positions on `/advertise`; breaking-news alerts (Web Push) sent from the breaking banner; newsletter with double opt-in, editions and one-click unsubscribe (D-044). Sign-ups built but switched off. ✅ 22–24 Nov: full-system check and review fixes (D-045, D-046), Cloudflare hosting removed (D-047), new navigation with most read and section pins (D-048). ✅ 26 Nov: consent banner + AdSense built, switched off until the ids are set (D-049) | Owner: Data Protection Office registration → then `NEXT_PUBLIC_READER_SIGNUPS=on`; domain + Resend key for newsletter sending; Vercel Pro before paid ads. After launch: apply for AdSense, then set `NEXT_PUBLIC_ADSENSE_CLIENT` (+ `NEXT_PUBLIC_ADSENSE_SLOT` once approved) and redeploy |
 
-## Phase 6b · Live studio (proposed 26 Nov)
+## Phase 6b · Live studio (approved 1 Dec, D-050)
 
-Own live podcasts and shows from a newsroom studio, without YouTube: plan in `docs/06-live-studio-plan.md` (Q-006). Steps: S0 spike (go / no-go) → S1 audio studio → S2 podcast archive → S3 video → S4 hardening. **Development starts the week of 30 Nov 2026** (owner, 26 Nov), with S0. Before then: the owner's answers in §11 of the plan and the Oracle Cloud account (guide: `docs/07-oracle-cloud-setup.md`; home region Johannesburg, ~100 ms from the office on 28 Nov).
+Own live podcasts and shows from a newsroom studio, alongside YouTube: plan in `docs/06-live-studio-plan.md`. Audio and video built together: S0 spike (audio + both video mixing methods, go / no-go) → S1 audio studio → S2 podcast archive → S3 video → S4 hardening, ~3–4 weeks. Oracle Cloud account ready 1 Dec (`docs/07-oracle-cloud-setup.md`). Public shows need the domain (Q-001).
 
 ## Phase 7 · Languages (week 15+)
 

@@ -1,6 +1,6 @@
 # 06 · BX Live Studio: our own live podcasts and shows
 
-> **Status:** proposal v2, 26 Nov 2026. Not approved, nothing built. If approved, it gets a decision in the Decisions Log, because it changes **D-003** ("live streams and bulletins are YouTube-linked/embedded only").
+> **Status:** **approved 1 Dec 2026 (D-050)**, changing **D-003**. Owner's choices: hosts are editors + admins, unpublished recordings kept 30 days, **audio and video built together** (§11). Oracle account ready (`07-oracle-cloud-setup.md`). Next: S0.
 > **Goal:** hosts and guests go live from a browser inside the newsroom, like Google Meet or Zoom, and readers watch or listen on BX News without YouTube.
 > **Limits below were checked on 26 Nov 2026** (sources in §14). Free tiers change without notice. Oracle cut its free server in half in June 2026, so **check them again before each step**.
 
@@ -16,7 +16,7 @@
 | Data per listener or viewer per hour | ~30 MB | ~300 MB (360p) to ~700 MB (720p) |
 | Work | ~2 weeks (S0–S2) | ~1–1.5 more weeks (S3) |
 
-**Recommendation:** build **audio first** (S0–S2). It is free, cheap on readers' mobile data, and proves the whole system. Decide on video after real shows.
+**Owner's choice (D-050): audio and video together.** S0 measures both, then S1–S3 run straight through. (Original recommendation was audio first (S0–S2).) It is free, cheap on readers' mobile data, and proves the whole system. Decide on video after real shows.
 
 ## 2. How it works
 
