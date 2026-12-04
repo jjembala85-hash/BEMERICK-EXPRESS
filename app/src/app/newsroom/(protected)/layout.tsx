@@ -50,7 +50,7 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
     {
       title: "Front page",
       items: [
-        { href: "/newsroom/homepage", label: "Homepage & breaking", show: can(staff.role, "homepage.manage") },
+        { href: "/newsroom/homepage", label: "Homepage", show: can(staff.role, "homepage.manage") },
         { href: "/newsroom/live", label: "Live", show: can(staff.role, "homepage.manage") },
       ],
     },

@@ -62,35 +62,9 @@ export default async function ShareKitPage({ params }: PageProps<"/newsroom/stor
     return (
       <>
         {back}
-        <h1 className="mt-2 font-serif text-3xl font-bold text-ink">Share preview</h1>
-        <p className="mt-1 max-w-3xl text-slate">
-          How <span className="font-semibold text-ink">{story.headline}</span> will look when its link is shared on WhatsApp, X
-          or Facebook. Check the headline fits and the photo crops well before it goes out.
-        </p>
-        <figure className="mt-6 max-w-xl">
-          <div className="overflow-hidden rounded-lg border border-mist bg-surface">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`/newsroom/stories/${story.id}/share/card`}
-              alt="Link card preview for this story"
-              width={1200}
-              height={630}
-              className="w-full bg-mist"
-              style={{ aspectRatio: "1200 / 630" }}
-            />
-            <div className="bg-paper px-3 py-2 text-sm">
-              <p className="truncate font-semibold text-ink">{story.headline}</p>
-              {story.standfirst && <p className="line-clamp-2 text-slate">{story.standfirst}</p>}
-              <p className="mt-0.5 text-xs text-slate">{siteHost()}</p>
-            </div>
-          </div>
-          <figcaption className="mt-2 text-xs text-slate">
-            Made from the last saved headline, section and lead photo. Save the story, then reload this page to see changes.
-          </figcaption>
-        </figure>
-        <p className="mt-6 rounded-lg border border-dashed border-mist p-4 text-sm text-slate">
-          The full share kit (square and Status images, ready-made WhatsApp and X posts) is ready once the story is published,
-          because its links point to the live story.
+        <h1 className="mt-2 font-serif text-3xl font-bold text-ink">Share kit</h1>
+        <p className="mt-4 rounded-lg border border-dashed border-mist p-6 text-slate">
+          The share kit is ready once the story is published, because the images and links point to the live story.
         </p>
       </>
     );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import {
   clearBreaking,
   saveBoard,
@@ -69,66 +69,6 @@ function Place({
   );
 }
 
-const PLACES = ["lead-0", ...Array.from({ length: TOP_SLOTS }, (_, i) => `top-${i + 1}`)];
-
-/** A small sketch of the front page that follows the board as it changes (UX pack, D-051). Not saved until "Save homepage". */
-function FrontPagePreview({
-  picks,
-  stories,
-}: {
-  picks: Record<string, { articleId: string; headline: string }>;
-  stories: BoardStory[];
-}) {
-  const byId = new Map(stories.map((s) => [s.id, s]));
-  const chosen = PLACES.map((p) => picks[p]?.articleId).filter(Boolean);
-  const repeated = new Set(chosen.filter((id, i) => chosen.indexOf(id) !== i));
-  const view = (place: string) => {
-    const pick = picks[place];
-    const story = pick?.articleId ? byId.get(pick.articleId) : undefined;
-    return {
-      headline: story ? pick.headline.trim() || story.headline : null,
-      section: story?.section ?? null,
-      repeated: !!pick?.articleId && repeated.has(pick.articleId),
-    };
-  };
-  const auto = <span className="italic text-slate">Automatic: newest story</span>;
-  const lead = view("lead-0");
-
-  return (
-    <div className="rounded-lg border border-mist bg-surface p-4">
-      <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink">Front page preview</p>
-      <div className="mt-3 overflow-hidden rounded-md border border-mist bg-paper text-xs">
-        <div className="bg-brand px-2.5 py-1.5 font-serif text-[0.7rem] font-bold tracking-wide text-white">BEMERICK EXPRESS</div>
-        <div className="h-[2px] bg-crane-gold" aria-hidden />
-        <div className="space-y-2.5 p-2.5">
-          <div className={lead.repeated ? "rounded ring-2 ring-ember" : ""}>
-            <div className="aspect-video rounded-sm bg-brand/80" aria-hidden />
-            {lead.section && <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-slate">{lead.section}</p>}
-            <p className="font-serif text-sm font-bold leading-tight text-ink">{lead.headline ?? auto}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-2 border-t border-mist pt-2">
-            {PLACES.slice(1).map((p) => {
-              const v = view(p);
-              return (
-                <div key={p} className={v.repeated ? "rounded ring-2 ring-ember" : ""}>
-                  <div className="aspect-video rounded-sm bg-brand-deep/70" aria-hidden />
-                  <p className="mt-1 line-clamp-3 font-serif text-[0.7rem] font-semibold leading-tight text-ink">{v.headline ?? auto}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      {repeated.size > 0 && (
-        <p role="status" className="mt-2 text-xs font-semibold text-ember">
-          The same story is in two places. Only the first will show; the other place gets the newest story instead.
-        </p>
-      )}
-      <p className="mt-2 text-xs text-slate">Changes show here as you pick. Save to put them on the site.</p>
-    </div>
-  );
-}
-
 export function HomepageBoard({
   stories,
   slots,
@@ -144,24 +84,10 @@ export function HomepageBoard({
   const [boardState, boardAction, boardPending] = useActionState<BoardState, FormData>(saveBoard, {});
   const [startState, startAction, startPending] = useActionState<BoardState, FormData>(startBreaking, {});
   const [clearState, clearAction, clearPending] = useActionState<BoardState>(clearBreaking, {});
-  // What the preview shows, kept in step with the form as editors change it.
-  const [picks, setPicks] = useState<Record<string, { articleId: string; headline: string }>>(() =>
-    Object.fromEntries(PLACES.map((p) => [p, { articleId: slots[p]?.articleId ?? "", headline: slots[p]?.overrideHeadline ?? "" }])),
-  );
-  const onBoardChange = (e: React.FormEvent<HTMLFormElement>) => {
-    const el = e.target as HTMLInputElement | HTMLSelectElement;
-    const m = /^(lead-0|top-\d)-(article|headline)$/.exec(el.name);
-    if (!m) return;
-    const [, place, field] = m;
-    setPicks((prev) => ({
-      ...prev,
-      [place]: { ...prev[place], [field === "article" ? "articleId" : "headline"]: el.value },
-    }));
-  };
 
   return (
     <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <form onSubmit={submitWithoutReset(boardAction)} onChange={onBoardChange} className="space-y-4">
+      <form onSubmit={submitWithoutReset(boardAction)} className="space-y-4">
         <Place name="lead-0" label="Lead" stories={stories} initial={slots["lead-0"]} big />
         <div className="grid gap-4 md:grid-cols-2">
           {Array.from({ length: TOP_SLOTS }, (_, i) => (
@@ -188,7 +114,6 @@ export function HomepageBoard({
       </form>
 
       <aside className="space-y-4">
-        <FrontPagePreview picks={picks} stories={stories} />
         <div className="rounded-lg border-2 border-ember bg-surface p-4">
           <h2 className="flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-ember">
             <span className="size-2 rounded-full bg-ember" aria-hidden /> Breaking banner
