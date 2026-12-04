@@ -13,7 +13,7 @@ import { PhotoFrame } from "@/components/photo";
 import { YouTubePlayer } from "@/components/youtube-player";
 import { shareImagePath } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
-import { ReaderShare } from "@/components/reader-share";
+import { QuickShare, ReaderShare } from "@/components/reader-share";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbs, newsArticle } from "@/lib/structured-data";
 
@@ -101,7 +101,8 @@ async function Story({ params }: { params: Props["params"] }) {
         <p className="mt-4 font-serif text-xl italic leading-relaxed text-slate">{story.standfirst}</p>
       )}
 
-      <div className="mt-5 border-y border-mist py-3 text-sm text-slate">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-mist py-3 text-sm text-slate">
+        <div>
         {story.authors.length > 0 && (
           <p className="font-semibold text-ink">
             By{" "}
@@ -119,8 +120,15 @@ async function Story({ params }: { params: Props["params"] }) {
             ))}
           </p>
         )}
-        {(story.firstPublishedAt ?? story.publishedAt) && <p>{formatEAT((story.firstPublishedAt ?? story.publishedAt)!)}</p>}
+        {(story.firstPublishedAt ?? story.publishedAt) && (
+          <p>
+            {formatEAT((story.firstPublishedAt ?? story.publishedAt)!)}
+            {!story.youtubeVideoId && <> · {readingMinutes(story.body)} min read</>}
+          </p>
+        )}
         {story.updatedPublicAt && <p>Updated {formatEAT(story.updatedPublicAt)}</p>}
+        </div>
+        <QuickShare url={`${siteUrl()}${path}`} headline={story.headline} />
       </div>
 
       {story.youtubeVideoId ? (
@@ -185,6 +193,19 @@ async function Story({ params }: { params: Props["params"] }) {
       </Suspense>
     </article>
   );
+}
+
+/** Words in the story body (rich-text JSON) at about 200 words a minute, at least 1. */
+function readingMinutes(body: unknown) {
+  let words = 0;
+  const walk = (node: unknown) => {
+    if (!node || typeof node !== "object") return;
+    const n = node as { text?: unknown; content?: unknown };
+    if (typeof n.text === "string") words += n.text.split(/\s+/).filter(Boolean).length;
+    if (Array.isArray(n.content)) n.content.forEach(walk);
+  };
+  walk(body);
+  return Math.max(1, Math.round(words / 200));
 }
 
 async function Related({ story }: { story: { id: string; sectionSlug: string; sectionName: string } }) {

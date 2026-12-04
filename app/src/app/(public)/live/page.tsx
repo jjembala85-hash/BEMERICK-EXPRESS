@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function LivePage() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:py-10">
+    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:py-10 lg:max-w-6xl">
       <Suspense fallback={<p className="text-slate">Loading…</p>}>
         <Live />
       </Suspense>
@@ -50,20 +50,25 @@ function OnAir({ stream, lead }: { stream: LiveStreamView; lead: boolean }) {
       </p>
       <Heading className={`mt-1 font-serif font-bold leading-tight text-ink ${lead ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}`}>{stream.title}</Heading>
       {stream.startedAt && <p className="mt-1 text-sm text-slate">Started {formatEAT(stream.startedAt)}</p>}
-      <div className="mt-5">
-        <YouTubePlayer videoId={stream.youtubeVideoId} title={stream.title} live />
+      {/* Computers: key points beside the video (UX pack, D-051). */}
+      <div className={stream.keyPoints.length > 0 ? "lg:grid lg:grid-cols-12 lg:gap-8" : "max-w-4xl"}>
+        <div className={stream.keyPoints.length > 0 ? "lg:col-span-8" : ""}>
+          <div className="mt-5">
+            <YouTubePlayer videoId={stream.youtubeVideoId} title={stream.title} live />
+          </div>
+          {stream.summary && <p className="mt-5 font-serif text-lg leading-relaxed text-ink">{stream.summary}</p>}
+        </div>
+        {stream.keyPoints.length > 0 && (
+          <section aria-label="Key points" className="mt-6 self-start rounded-lg border-l-4 border-crane-gold bg-surface p-4 lg:col-span-4 lg:mt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">Key points</h3>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink">
+              {stream.keyPoints.map((point, i) => (
+                <li key={i}>{point}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-      {stream.summary && <p className="mt-5 font-serif text-lg leading-relaxed text-ink">{stream.summary}</p>}
-      {stream.keyPoints.length > 0 && (
-        <section aria-label="Key points" className="mt-6 rounded-lg border-l-4 border-crane-gold bg-surface p-4">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">Key points</h3>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink">
-            {stream.keyPoints.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
-        </section>
-      )}
       <Related stream={stream} />
     </article>
   );

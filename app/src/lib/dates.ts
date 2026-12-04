@@ -13,3 +13,11 @@ const eat = new Intl.DateTimeFormat("en-GB", {
 export function formatEAT(date: Date) {
   return `${eat.format(date)} EAT`;
 }
+
+const eatShortDay = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Kampala", day: "numeric", month: "short" });
+const eatTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Kampala", hour: "2-digit", minute: "2-digit", hour12: false });
+
+/** Compact form for headline lists: { day: "15 Nov", time: "14:05" } (EAT). */
+export function formatEATShort(date: Date) {
+  return { day: eatShortDay.format(date), time: eatTime.format(date) };
+}

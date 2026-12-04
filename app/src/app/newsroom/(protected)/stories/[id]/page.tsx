@@ -139,9 +139,9 @@ export default async function EditStoryPage({
               History
             </Link>
           )}
-          {story.status === "published" && (
+          {story.status !== "spiked" && (
             <Link href={`/newsroom/stories/${story.id}/share`} className="text-sm font-semibold text-lake-ink hover:underline">
-              Share kit
+              {story.status === "published" ? "Share kit" : "Share preview"}
             </Link>
           )}
           {story.status === "published" && (

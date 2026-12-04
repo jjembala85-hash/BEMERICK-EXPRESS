@@ -8,6 +8,7 @@ import { requireStaff } from "@/lib/session";
 import { can, roleLabels } from "@/lib/permissions";
 import { publishDueStories } from "@/lib/scheduling";
 import { signOut } from "../actions";
+import { NewsroomRow, NewsroomSidebar, type NavGroup } from "@/components/newsroom/newsroom-nav";
 
 export const metadata: Metadata = {
   title: { template: "%s · BX Newsroom", default: "BX Newsroom" },
@@ -34,34 +35,46 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
     ? ((await getDb().select({ n: count() }).from(article).where(eq(article.status, "in_review")))[0]?.n ?? 0)
     : 0;
 
-  const links = [
-    { href: "/newsroom", label: "Dashboard", show: true },
-    { href: "/newsroom/stories", label: "Stories", show: true },
-    { href: "/newsroom/review", label: "Review", show: reviewer, badge: waiting },
-    { href: "/newsroom/media", label: "Photos", show: can(staff.role, "media.upload") },
-    { href: "/newsroom/inbox", label: "Inbox", show: can(staff.role, "inbox.read"), badge: newMessages },
-    { href: "/newsroom/tags", label: "Tags", show: can(staff.role, "tags.manage") },
-    { href: "/newsroom/homepage", label: "Homepage", show: can(staff.role, "homepage.manage") },
-    { href: "/newsroom/live", label: "Live", show: can(staff.role, "homepage.manage") },
-    { href: "/newsroom/newsletter", label: "Newsletter", show: can(staff.role, "audience.manage") },
-    { href: "/newsroom/ads", label: "Ads", show: can(staff.role, "ads.manage") },
-    { href: "/newsroom/staff", label: "Staff", show: can(staff.role, "staff.manage") },
-    { href: "/newsroom/audit", label: "History", show: can(staff.role, "audit.view") },
-  ].filter((l) => l.show);
-  const navLinks = links.map((l) => (
-    <Link
-      key={l.href}
-      href={l.href}
-      className="flex shrink-0 items-center gap-1.5 rounded px-2.5 py-1.5 text-sm font-semibold hover:bg-white/10"
-    >
-      {l.label}
-      {l.badge ? (
-        <span className="rounded-full bg-accent px-1.5 text-xs font-bold text-brand-deep" aria-label={`${l.badge} waiting`}>
-          {l.badge}
-        </span>
-      ) : null}
-    </Link>
-  ));
+  // Grouped like the UX pack (D-051); each person sees only the links their role allows.
+  const groups: NavGroup[] = [
+    {
+      title: "Editorial",
+      items: [
+        { href: "/newsroom", label: "Dashboard", show: true },
+        { href: "/newsroom/stories", label: "Stories", show: true },
+        { href: "/newsroom/review", label: "Review", show: reviewer, badge: waiting },
+        { href: "/newsroom/media", label: "Photos", show: can(staff.role, "media.upload") },
+        { href: "/newsroom/tags", label: "Tags", show: can(staff.role, "tags.manage") },
+      ],
+    },
+    {
+      title: "Front page",
+      items: [
+        { href: "/newsroom/homepage", label: "Homepage & breaking", show: can(staff.role, "homepage.manage") },
+        { href: "/newsroom/live", label: "Live", show: can(staff.role, "homepage.manage") },
+      ],
+    },
+    {
+      title: "Audience",
+      items: [
+        { href: "/newsroom/inbox", label: "Inbox", show: can(staff.role, "inbox.read"), badge: newMessages },
+        { href: "/newsroom/newsletter", label: "Newsletter", show: can(staff.role, "audience.manage") },
+        { href: "/newsroom/ads", label: "Ads", show: can(staff.role, "ads.manage") },
+      ],
+    },
+    {
+      title: "Admin",
+      items: [
+        { href: "/newsroom/staff", label: "Staff", show: can(staff.role, "staff.manage") },
+        { href: "/newsroom/audit", label: "History", show: can(staff.role, "audit.view") },
+      ],
+    },
+  ]
+    .map((g) => ({
+      title: g.title,
+      items: g.items.filter((l) => l.show).map((l) => ({ href: l.href, label: l.label, badge: "badge" in l ? l.badge : undefined })),
+    }))
+    .filter((g) => g.items.length > 0);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -72,10 +85,6 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
             <img src="/bx-mark-reverse.svg" alt="" width={30} height={30} />
             <span className="whitespace-nowrap font-serif text-lg font-bold tracking-wide">BX Newsroom</span>
           </Link>
-          {/* Wide screens: links in the bar. */}
-          <nav aria-label="Newsroom" className="hidden items-center gap-1 lg:flex">
-            {navLinks}
-          </nav>
           <Link href="/" className="ml-auto hidden whitespace-nowrap text-sm hover:underline sm:block">
             View site
           </Link>
@@ -95,15 +104,23 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
             </button>
           </form>
         </div>
-        {/* Phones and tablets: a swipeable row of links under the bar. */}
-        <nav
-          aria-label="Newsroom"
-          className="flex gap-1 overflow-x-auto border-t border-white/10 px-2 py-1.5 [scrollbar-width:none] lg:hidden"
-        >
-          {navLinks}
-        </nav>
+        <div className="h-[3px] bg-crane-gold" aria-hidden />
+        <NewsroomRow groups={groups} />
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+      <div className="flex flex-1">
+        <aside className="sticky top-[calc(3.5rem+3px)] hidden h-[calc(100dvh-3.5rem-3px)] w-56 shrink-0 overflow-y-auto bg-brand-deep px-3 py-5 text-white lg:block">
+          {can(staff.role, "article.create") && (
+            <Link
+              href="/newsroom/stories/new"
+              className="mb-5 block rounded-md bg-accent px-3 py-2 text-sm font-bold text-brand-deep hover:opacity-90"
+            >
+              + New story
+            </Link>
+          )}
+          <NewsroomSidebar groups={groups} />
+        </aside>
+        <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 lg:px-8">{children}</main>
+      </div>
     </div>
   );
 }
