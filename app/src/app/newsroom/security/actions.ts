@@ -7,7 +7,7 @@ import { getDb } from "@/db";
 import { auditLog } from "@/db/schema";
 import { getAuth } from "@/lib/auth";
 import { requireStaff } from "@/lib/session";
-import { cleanAppCode, manualKey, mustUseTwoFactor } from "@/lib/two-factor";
+import { cleanAppCode, manualKey, roleRequiresTwoFactor } from "@/lib/two-factor";
 
 export type SetupState = {
   error?: string;
@@ -73,7 +73,7 @@ export async function newBackupCodes(_prev: CodesState, formData: FormData): Pro
 /** Writers may turn two-step off again; admins and editors may not. */
 export async function turnOff(_prev: CodesState, formData: FormData): Promise<CodesState> {
   const staff = await requireStaff(undefined, { allowWithoutTwoFactor: true });
-  if (mustUseTwoFactor(staff.role)) return { error: "Administrators and editors must keep two-step sign-in on." };
+  if (roleRequiresTwoFactor(staff.role)) return { error: "Administrators and editors must keep two-step sign-in on." };
   const password = String(formData.get("password") ?? "");
   if (!password) return { error: "Type your password to continue." };
   try {

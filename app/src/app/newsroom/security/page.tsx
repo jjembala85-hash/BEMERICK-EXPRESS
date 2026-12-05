@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { requireStaff } from "@/lib/session";
-import { mustUseTwoFactor } from "@/lib/two-factor";
+import { roleRequiresTwoFactor, twoFactorPaused } from "@/lib/two-factor";
 import { signOut } from "../actions";
 import { ManageTwoFactor, SetupFlow } from "./security-panel";
 
@@ -35,7 +35,8 @@ export default function SecurityPage({ searchParams }: PageProps<"/newsroom/secu
 async function Security({ searchParams }: Pick<PageProps<"/newsroom/security">, "searchParams">) {
   const staff = await requireStaff(undefined, { allowWithoutTwoFactor: true });
   const sp = await searchParams;
-  const required = mustUseTwoFactor(staff.role);
+  // The rule for the role, even while sign-in codes are paused, so nobody switches it off during the pause.
+  const required = roleRequiresTwoFactor(staff.role);
 
   return (
     <>
@@ -48,6 +49,12 @@ async function Security({ searchParams }: Pick<PageProps<"/newsroom/security">, 
         enough to get into the newsroom.
       </p>
 
+      {twoFactorPaused() && (
+        <p role="status" className="mt-5 rounded-md border-l-4 border-crane-gold bg-surface px-4 py-3 text-ink">
+          <span className="font-semibold">Two-step sign-in is paused.</span> For now the newsroom asks only for your password.
+          Your settings below are kept and come back into use when the pause ends.
+        </p>
+      )}
       {sp.on === "1" && (
         <p role="status" className="mt-5 rounded-md bg-mist px-3 py-2 font-semibold text-lake-ink">
           Two-step sign-in is on. Next time you sign in, have your phone ready.{" "}
