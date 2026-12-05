@@ -40,7 +40,7 @@ export function BreakingBanner({ id, text, href }: { id: string; text: string; h
 
   return (
     <div role="region" aria-label="Breaking news" className="bg-[#c8401f] text-white">
-      <div className="mx-auto flex max-w-5xl items-start gap-3 px-4 py-2.5 text-[0.95rem] leading-snug">
+      <div className="mx-auto flex max-w-6xl items-start gap-3 px-4 py-2.5 text-[0.95rem] leading-snug">
         {href ? (
           <Link href={href} className="flex-1 hover:underline">{label}</Link>
         ) : (

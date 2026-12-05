@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { saveStory, type StoryState } from "@/app/newsroom/(protected)/stories/actions";
 import {
   GOES_PUBLIC,
@@ -96,6 +96,9 @@ export function StoryForm({
   const [state, action, pending] = useActionState<StoryState, FormData>(saveStory, {});
   const [headline, setHeadline] = useState(values.headline);
   const [type, setType] = useState(values.type);
+  // Opens on Publish so the Save button is always in view first.
+  const [tab, setTab] = useState<"publish" | "details">("publish");
+  const detailsRef = useRef<HTMLDivElement>(null);
   const live = values.status === "published";
   const notice = state.message ?? flash;
   const needsNote = actions.some((a) => NOTE_REQUIRED.has(a));
@@ -104,7 +107,18 @@ export function StoryForm({
   const needsChecklist = actions.some((a) => GOES_PUBLIC.has(a));
 
   return (
-    <form onSubmit={submitWithoutReset(action)} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <form
+      onSubmit={submitWithoutReset(action)}
+      onInvalidCapture={(e) => {
+        // A required field on the hidden tab (e.g. Section): open that tab and point at the field.
+        const field = e.target as HTMLInputElement;
+        if (tab !== "details" && detailsRef.current?.contains(field)) {
+          setTab("details");
+          setTimeout(() => field.reportValidity(), 0);
+        }
+      }}
+      className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]"
+    >
       {values.id && <input type="hidden" name="id" value={values.id} />}
 
       <div className="space-y-5">
@@ -159,25 +173,49 @@ export function StoryForm({
         </div>
       </div>
 
-      <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
-        <div className="rounded-lg border border-mist bg-surface p-4">
+      {/* Side panel in two tabs (UX pack, D-051). Both stay in the form (only hidden), so every field is still sent. */}
+      <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+        <div className="rounded-lg border border-mist bg-surface px-4 py-3">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
             Status: <span className={statusTone[values.status] ?? "text-ink"}>{statusLabels[values.status]}</span>
           </p>
           {values.scheduledLabel && <p className="mt-1 text-sm text-ink">{values.scheduledLabel}</p>}
-
           {state.error && (
-            <p role="alert" className="mt-3 rounded-md bg-ember/10 px-3 py-2 text-sm font-semibold text-ember">
+            <p role="alert" className="mt-2 rounded-md bg-ember/10 px-3 py-2 text-sm font-semibold text-ember">
               {state.error}
             </p>
           )}
           {!state.error && notice && (
-            <p role="status" className="mt-3 rounded-md bg-mist px-3 py-2 text-sm font-semibold text-lake-ink">
+            <p role="status" className="mt-2 rounded-md bg-mist px-3 py-2 text-sm font-semibold text-lake-ink">
               {notice}
             </p>
           )}
+        </div>
 
-          <div className="mt-3 space-y-2">
+        <div role="tablist" aria-label="Story settings" className="grid grid-cols-2 rounded-lg border border-mist bg-surface p-1 text-sm font-semibold">
+          {(
+            [
+              ["publish", "Publish"],
+              ["details", "Photo & details"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              id={`tab-${key}`}
+              aria-selected={tab === key}
+              aria-controls={`panel-${key}`}
+              onClick={() => setTab(key)}
+              className={`rounded-md px-3 py-2 ${tab === key ? "bg-brand text-white" : "text-slate hover:bg-mist hover:text-ink"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div id="panel-publish" role="tabpanel" aria-labelledby="tab-publish" hidden={tab !== "publish"} className="rounded-lg border border-mist bg-surface p-4">
+          <div className="space-y-2">
             {editable && (
               <button
                 type="submit"
@@ -261,6 +299,7 @@ export function StoryForm({
           )}
         </div>
 
+        <div id="panel-details" role="tabpanel" aria-labelledby="tab-details" hidden={tab !== "details"} ref={detailsRef} className="space-y-4">
         {editable ? (
           <LeadPhoto initial={values.leadPhoto} storageReady={storageReady} />
         ) : (
@@ -327,6 +366,7 @@ export function StoryForm({
             </p>
           </div>
         </fieldset>
+        </div>
       </aside>
     </form>
   );

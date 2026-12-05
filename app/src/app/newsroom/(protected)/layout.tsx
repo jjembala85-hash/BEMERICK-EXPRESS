@@ -108,7 +108,7 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
         <NewsroomRow groups={groups} />
       </header>
       <div className="flex flex-1">
-        <aside className="sticky top-[calc(3.5rem+3px)] hidden h-[calc(100dvh-3.5rem-3px)] w-56 shrink-0 overflow-y-auto bg-brand-deep px-3 py-5 text-white lg:block">
+        <aside className="sticky top-[calc(3.5rem+3px)] hidden h-[calc(100dvh-3.5rem-3px)] w-56 shrink-0 flex-col overflow-y-auto bg-brand-deep px-3 py-5 text-white lg:flex">
           {can(staff.role, "article.create") && (
             <Link
               href="/newsroom/stories/new"
@@ -118,6 +118,11 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
             </Link>
           )}
           <NewsroomSidebar groups={groups} />
+          <div className="min-h-6 flex-1" aria-hidden />
+          <Link href="/newsroom/profile" className="block border-t border-white/10 px-2.5 pt-4 text-sm hover:text-white">
+            <span className="block truncate font-semibold text-white">{staff.name}</span>
+            <span className="text-xs text-white/65">{roleLabels[staff.role]} · My profile</span>
+          </Link>
         </aside>
         <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 lg:px-8">{children}</main>
       </div>

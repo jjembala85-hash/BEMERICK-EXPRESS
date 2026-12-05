@@ -75,14 +75,20 @@ export function MostRead({ stories, title = "Most read" }: { stories: StoryCard[
 /** The story an editor pinned to the top of a section (D-048). */
 export function PinnedStory({ story }: { story: StoryCard }) {
   return (
+    // Photo and text side by side from tablets up (UX pack, D-051).
     <article className="mt-6 border-b-2 border-crane-gold pb-6">
-      <Link href={`/${story.sectionSlug}/${story.slug}`} className="group block">
-        {story.photo && <PhotoFrame photo={story.photo} sizes="(min-width: 56rem) 54rem, 100vw" className="mb-3 rounded-md" />}
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-lake-ink">Editor&apos;s pick</p>
-        <h2 className="mt-1 font-serif text-2xl font-bold leading-tight text-ink group-hover:underline sm:text-3xl">{story.headline}</h2>
-        {story.standfirst && <p className="mt-2 font-serif text-lg italic leading-relaxed text-slate">{story.standfirst}</p>}
+      <Link
+        href={`/${story.sectionSlug}/${story.slug}`}
+        className={`group block ${story.photo ? "md:grid md:grid-cols-2 md:items-center md:gap-6" : ""}`}
+      >
+        {story.photo && <PhotoFrame photo={story.photo} sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 50vw, 100vw" className="mb-3 rounded-md md:mb-0" />}
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-lake-ink">Editor&apos;s pick</p>
+          <h2 className="mt-1 font-serif text-2xl font-bold leading-tight text-ink group-hover:underline sm:text-3xl">{story.headline}</h2>
+          {story.standfirst && <p className="mt-2 font-serif text-lg italic leading-relaxed text-slate">{story.standfirst}</p>}
+          {story.publishedAt && <p className="mt-2 text-sm text-slate">{formatEAT(story.publishedAt)}</p>}
+        </div>
       </Link>
-      {story.publishedAt && <p className="mt-2 text-sm text-slate">{formatEAT(story.publishedAt)}</p>}
     </article>
   );
 }

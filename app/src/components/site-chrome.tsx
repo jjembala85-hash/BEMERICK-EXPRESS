@@ -11,6 +11,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { sections } from "@/lib/sections";
 import { Icon } from "@/components/icons";
 import { notePath } from "@/lib/nav-history";
+import { readerSignupsEnabled } from "@/lib/site";
 import type { SectionMenu } from "@/lib/queries/public";
 
 type NavItem = { href: string; name: string; icon: string };
@@ -169,6 +170,15 @@ export function SiteChrome({
           <Link href="/search" aria-label="Search" className="rounded p-2 hover:bg-white/10 active:bg-white/20">
             <Icon name="search" />
           </Link>
+          {/* Briefing shortcut on computers (UX pack, D-051); only once reader sign-ups are switched on. */}
+          {readerSignupsEnabled() && (
+            <Link
+              href="/newsletter"
+              className="ml-1 hidden rounded bg-accent px-3 py-1.5 text-sm font-bold text-brand-deep hover:opacity-90 md:block"
+            >
+              Briefing
+            </Link>
+          )}
         </div>
 
         {/* The heavy divider in BX gold, full width on every page. */}

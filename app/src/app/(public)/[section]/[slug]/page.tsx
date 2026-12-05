@@ -84,14 +84,16 @@ async function Story({ params }: { params: Props["params"] }) {
     <article>
       <JsonLd data={structured} />
       <StoryView id={story.id} />
-      <div className="mb-2">
+      {/* Gold reading-progress line (UX pack, D-051): CSS only, no JavaScript; hidden in browsers without scroll timelines. */}
+      <div className="bx-read-progress" aria-hidden />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <BackButton fallback={`/${story.sectionSlug}`} />
+        <nav aria-label="Breadcrumb" className="text-sm text-slate">
+          <Link href="/" className="hover:underline">Home</Link>
+          <span aria-hidden> › </span>
+          <Link href={`/${story.sectionSlug}`} className="hover:underline">{story.sectionName}</Link>
+        </nav>
       </div>
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate">
-        <Link href="/" className="hover:underline">Home</Link>
-        <span aria-hidden> › </span>
-        <Link href={`/${story.sectionSlug}`} className="hover:underline">{story.sectionName}</Link>
-      </nav>
 
       <Kicker section={story.sectionName} type={story.type} />
       <h1 className="mt-2 font-serif text-[1.9rem] font-bold leading-tight text-ink sm:text-[2.6rem]">
@@ -102,6 +104,15 @@ async function Story({ params }: { params: Props["params"] }) {
       )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-mist py-3 text-sm text-slate">
+        <div className="flex items-center gap-3">
+        {story.authors.length > 0 && (
+          <span
+            aria-hidden
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand font-sans text-xs font-bold tracking-wide text-white"
+          >
+            {initials(story.authors[0].name)}
+          </span>
+        )}
         <div>
         {story.authors.length > 0 && (
           <p className="font-semibold text-ink">
@@ -127,6 +138,7 @@ async function Story({ params }: { params: Props["params"] }) {
           </p>
         )}
         {story.updatedPublicAt && <p>Updated {formatEAT(story.updatedPublicAt)}</p>}
+        </div>
         </div>
         <QuickShare url={`${siteUrl()}${path}`} headline={story.headline} />
       </div>
@@ -193,6 +205,12 @@ async function Story({ params }: { params: Props["params"] }) {
       </Suspense>
     </article>
   );
+}
+
+/** "Sarah Namukasa" -> "SN"; "BX Admin" -> "BA". */
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts.at(-1)![0] : "")).toUpperCase() || "BX";
 }
 
 /** Words in the story body (rich-text JSON) at about 200 words a minute, at least 1. */

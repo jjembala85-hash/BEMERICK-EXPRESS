@@ -27,7 +27,7 @@ export default async function SectionPage({ params }: PageProps<"/[section]">) {
   if (!section) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-10">
+    <div className="mx-auto w-full max-w-5xl px-4 py-10">
       <div className="mb-2">
         <BackButton fallback="/" />
       </div>

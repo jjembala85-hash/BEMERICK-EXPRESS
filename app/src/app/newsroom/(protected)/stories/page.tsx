@@ -64,21 +64,32 @@ export default async function StoriesPage() {
       ) : (
         <ul className="mt-6 divide-y divide-mist rounded-lg border border-mist bg-surface">
           {rows.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
-              <Link href={`/newsroom/stories/${r.id}`} className="min-w-0 flex-1 basis-64 font-serif text-lg font-semibold text-ink hover:underline">
-                {r.headline}
-              </Link>
-              <span className={`rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${statusStyle[r.status] ?? "bg-mist text-ink"}`}>
-                {isStatus(r.status) ? statusLabels[r.status] : r.status}
-              </span>
-              <span className="text-sm text-slate">{r.sectionName}</span>
-              <span className="text-sm text-slate">{r.author}</span>
-              <span className="text-sm text-slate">{formatEAT(r.updatedAt)}</span>
-              {r.status === "published" && (
-                <Link href={`/${r.sectionSlug}/${r.slug}`} className="text-sm font-semibold text-lake-ink hover:underline">
-                  View
+            // Row layout from the UX pack (D-051): headline with details below, status and links on the right.
+            <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5">
+              <div className="min-w-0 flex-1 basis-64">
+                <Link href={`/newsroom/stories/${r.id}`} className="font-serif text-lg font-semibold leading-snug text-ink hover:underline">
+                  {r.headline}
                 </Link>
-              )}
+                <p className="mt-0.5 text-sm text-slate">
+                  {r.sectionName} · {r.author} · {formatEAT(r.updatedAt)}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className={`rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${statusStyle[r.status] ?? "bg-mist text-ink"}`}>
+                  {isStatus(r.status) ? statusLabels[r.status] : r.status}
+                </span>
+                <Link
+                  href={`/newsroom/stories/${r.id}`}
+                  className="rounded-md border border-mist px-2.5 py-1 text-sm font-semibold text-ink hover:border-lake-ink"
+                >
+                  Open
+                </Link>
+                {r.status === "published" && (
+                  <Link href={`/${r.sectionSlug}/${r.slug}`} className="text-sm font-semibold text-lake-ink hover:underline">
+                    View
+                  </Link>
+                )}
+              </div>
             </li>
           ))}
         </ul>

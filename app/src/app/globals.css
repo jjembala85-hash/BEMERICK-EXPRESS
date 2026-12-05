@@ -74,3 +74,23 @@ body {
 .prose-bx li + li { margin-top: 0.35em; }
 .prose-bx a { color: var(--bx-lake-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .prose-bx strong { font-weight: 700; }
+
+/* Story reading progress (D-051): a gold line across the top that fills as the reader scrolls.
+   Pure CSS (scroll-driven animation), so no JavaScript; browsers without support simply don't show it. */
+.bx-read-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .bx-read-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--bx-crane-gold);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: bx-read-progress linear both;
+    animation-timeline: scroll(root block);
+    pointer-events: none;
+  }
+}
+@keyframes bx-read-progress { to { transform: scaleX(1); } }
