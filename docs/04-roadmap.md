@@ -49,7 +49,7 @@ gantt
 |---|------|--------|
 | 0.1 | Confirm Node.js LTS, Git, VS Code installed | ✅ Node v24, Git 2.55 confirmed 15 Nov |
 | 0.2 | Push this document repo to GitHub | ✅ 15 Nov |
-| 0.3 | Check domain availability; buy `bemerickexpress.com` (Cloudflare Registrar) | ⬜ Postponed (D-021) |
+| 0.3 | Check domain availability; buy `bemerickexpress.org` (Cloudflare Registrar) | ✅ 7 Dec 2026 (D-053) |
 | 0.4 | Reserve `bxnews` handles: WhatsApp Channel, TikTok, X, YouTube, Facebook, Instagram | 🟦 WhatsApp Channel created 15 Nov and linked in the footer; others pending |
 | 0.5 | Create free accounts: Cloudflare, Neon, Resend, Sentry | 🟦 Cloudflare and Neon connected 15 Nov; Sentry 20 Nov; Resend later |
 | 0.6 | Create Next.js app in `app/` with OpenNext Cloudflare | ✅ 15 Nov (Next.js 16.4; builds for Workers; brand colours and fonts applied) |

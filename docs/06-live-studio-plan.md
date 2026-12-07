@@ -58,9 +58,9 @@ Vercel runs short requests (up to 5 minutes, 4.5 MB bodies) and has no UDP, whic
 | Server (audio) | **Oracle Cloud Always Free, Ampere A1: 2 cores, 12 GB memory, 10 TB outbound a month** | Free | Was 4 cores / 24 GB until 15 Jun 2026. Card needed at sign-up. See risks for idle reclaiming |
 | Server (video, if browser mixing fails) | Small paid ARM or x86 VM with **4 cores**, e.g. Hetzner Cloud | ~€5–10/month (*check price on the day*) | LiveKit recommends 4 cores and 4 GB for each video mixing job |
 | Stream and recording storage | **Cloudflare R2** (already used for photos and backups) | Free: 10 GB, 1M writes, 10M reads a month, **downloads free** | After the free tier: reads $0.36 per million |
-| Reader delivery | R2 bucket on **`media.bemerickexpress.com`** with Cloudflare cache | Free | R2's built-in `r2.dev` address is rate-limited and meant for testing only, so **live readers need our domain** |
+| Reader delivery | R2 bucket on **`media.bemerickexpress.org`** with Cloudflare cache | Free | R2's built-in `r2.dev` address is rate-limited and meant for testing only, so **live readers need our domain** |
 | Studio and players | New pages in our Next.js app: `livekit-client`, `@livekit/components-react`, `hls.js` (only on the player page) | Free | Same login, roles, look and audit log as the newsroom |
-| Server address | `studio.bemerickexpress.com` + Let's Encrypt certificate | Free | Until the domain is bought: a free DuckDNS name, for **staff tests only** |
+| Server address | `studio.bemerickexpress.org` + Let's Encrypt certificate | Free | Until the domain is bought: a free DuckDNS name, for **staff tests only** |
 
 **Why LiveKit, and not something else?**
 - **Our own WebRTC server:** months of work, and easy to get wrong.

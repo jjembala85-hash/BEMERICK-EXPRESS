@@ -283,7 +283,7 @@ flowchart TD
       X["X post"]
       TT["TikTok bio / video"]
       G["Google Search /<br/>Google News"]
-      D["Direct: typed<br/>bemerickexpress.com"]
+      D["Direct: typed<br/>bemerickexpress.org"]
       YT["YouTube live/bulletin"]
     end
 
@@ -348,18 +348,18 @@ You asked for the browser to show **only the BEMERICK EXPRESS name and logo**. H
 |-------|---------------|--------------------|
 | **Browser tab** | **BX icon** + `Headline · BEMERICK EXPRESS` | ✅ Fully. This is our favicon + page title |
 | **Phone home-screen shortcut / installed web app** | BX icon + "BX News"; opens with **no address bar at all** | ✅ Via the web app manifest (P1) |
-| **Link previews** (WhatsApp, X) | BX share card + headline + `bemerickexpress.com` | ✅ |
-| **Address bar** | The web address, e.g. `bemerickexpress.com/business/fuel-prices-drop` | ⚠️ **Cannot be hidden.** Every browser shows it for security reasons (to stop fake sites), and Google needs a distinct address per story to index it. Chrome on Android and Safari on iPhone already shorten it to just the domain until tapped |
+| **Link previews** (WhatsApp, X) | BX share card + headline + `bemerickexpress.org` | ✅ |
+| **Address bar** | The web address, e.g. `bemerickexpress.org/business/fuel-prices-drop` | ⚠️ **Cannot be hidden.** Every browser shows it for security reasons (to stop fake sites), and Google needs a distinct address per story to index it. Chrome on Android and Safari on iPhone already shorten it to just the domain until tapped |
 
-**So the plan is:** make the address so short and clean that it *reads like the brand*. Modern mobile browsers show only `bemerickexpress.com` most of the time anyway. Internal details (database IDs, `.php`, `?id=123`, language codes for English, dates) **never appear**, and they stay in the background as you asked.
+**So the plan is:** make the address so short and clean that it *reads like the brand*. Modern mobile browsers show only `bemerickexpress.org` most of the time anyway. Internal details (database IDs, `.php`, `?id=123`, language codes for English, dates) **never appear**, and they stay in the background as you asked.
 
 ### 7.2 URL rules
-- Domain: **`bemerickexpress.com`** recommended (Q-001). Redirect `www.` to the bare domain.
-- Article: `/{section}/{story-slug}` → `bemerickexpress.com/business/fuel-prices-drop-for-second-month`
+- Domain: **`bemerickexpress.org`** recommended (Q-001). Redirect `www.` to the bare domain.
+- Article: `/{section}/{story-slug}` → `bemerickexpress.org/business/fuel-prices-drop-for-second-month`
 - Slugs: lowercase, hyphens, no stop-word clutter, under 70 characters, written by the editor (auto-suggested from the headline).
 - English has **no** language prefix. Future languages: `/lg/...` and `/sw/...`.
 - If a headline, slug or section changes after publishing, the old URL **permanently redirects (301)** to the new one, so shared WhatsApp links never break.
-- Short share links (P2, optional): `bemerickexpress.com/s/4kd9` for SMS and print.
+- Short share links (P2, optional): `bemerickexpress.org/s/4kd9` for SMS and print.
 
 ---
 
@@ -616,7 +616,7 @@ In Uganda, many people meet the news in **WhatsApp first**. The website is the *
 | Channel | Role | Content | Frequency (start) | Link back to site |
 |---------|------|---------|-------------------|-------------------|
 | **WhatsApp Channel** (priority 1) | Main "push" to readers. Free, and reaches people without the app being opened by us | Breaking alerts (breaking card), **Morning Briefing** (5 headlines at 7:00 EAT), evening wrap | 3–6 posts/day | Every post has the story link |
-| **TikTok** (priority 2) | Reach young audiences with the **BX anchor format** | 30–90s vertical explainers: an anchor presents a top story; "3 things to know today"; live clips | 1–2/day | Link in bio; "full story on bemerickexpress.com" |
+| **TikTok** (priority 2) | Reach young audiences with the **BX anchor format** | 30–90s vertical explainers: an anchor presents a top story; "3 things to know today"; live clips | 1–2/day | Link in bio; "full story on bemerickexpress.org" |
 | **X** (priority 3) | Breaking, live coverage, journalists and officials | Breaking posts, threads during live events, every published story | Every story + live threads | Every post |
 | YouTube | Hosts live streams and bulletins (D-003) | Bulletins, live events, TikTok re-cuts as Shorts | As produced | Description links |
 | Facebook | Reserve the handle; secondary (very large Ugandan audience 25+) | Auto-share of top stories | Later | |
@@ -625,7 +625,7 @@ In Uganda, many people meet the news in **WhatsApp first**. The website is the *
 For every published story the system prepares:
 - **WhatsApp text:** emoji kicker + headline + one-line summary + link (WhatsApp formatting with `*bold*`).
 - **X text:** headline + link + 1–2 hashtags, within the character limit.
-- **TikTok script prompt:** headline, 3 key facts, sign-off line ("Full story at bemerickexpress.com").
+- **TikTok script prompt:** headline, 3 key facts, sign-off line ("Full story at bemerickexpress.org").
 - **Images:** 1200×630 link card, 1080×1080 (breaking), 1080×1920 (Status/TikTok cover), auto-generated from the brand templates.
 - **One-tap copy buttons.**
 

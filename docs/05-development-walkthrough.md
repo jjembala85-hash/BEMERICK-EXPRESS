@@ -315,7 +315,7 @@ export async function getLatest(limit = 20, lang = "en") {
 
 ## Step 8 · Photos to R2
 
-1. Cloudflare dashboard → R2 → create buckets `bx-media` (public via custom domain `img.bemerickexpress.com` once the domain exists) and `bx-backups` (private).
+1. Cloudflare dashboard → R2 → create buckets `bx-media` (public via custom domain `img.bemerickexpress.org` once the domain exists) and `bx-backups` (private).
 2. Bind `bx-media` in `wrangler.jsonc` as `MEDIA`.
 3. In the newsroom upload form, resize in the browser to WebP 480/960/1600 (e.g. `browser-image-compression`), then upload to a server action that checks role, type and size and writes to R2.
 4. Credit and alt text are required before the save button activates.

@@ -20,19 +20,19 @@
 | Video / live | **YouTube** embeds (privacy-enhanced, click-to-load) | Free | D-003. No video storage |
 | Search | **PostgreSQL full-text search** | Included | No extra service |
 | Transactional email | **Resend** (or Brevo) free tier | Free (low volume) | Staff invites, password resets; later newsletter confirmation |
-| Incoming email | **Cloudflare Email Routing** | Free | `news@`, `tips@`, `ads@bemerickexpress.com` forward to existing inboxes |
+| Incoming email | **Cloudflare Email Routing** | Free | `news@`, `tips@`, `ads@bemerickexpress.org` forward to existing inboxes |
 | Analytics | **Cloudflare Web Analytics** (cookieless) → GA4 later with consent | Free | No consent banner needed at launch |
 | Search visibility | Google Search Console, Bing Webmaster, Google News Publisher Center | Free | |
 | Error monitoring | **Sentry** free tier | Free | Know when something breaks |
 | Uptime | UptimeRobot / Better Stack free tier | Free | Alert if the site goes down |
 | Code & CI | **GitHub** (this repo) + GitHub Actions | Free | Automatic checks and deploys; nightly DB backup job |
-| Domain | `bemerickexpress.com` via **Cloudflare Registrar** | **~US$10–15 / year** | Sold at wholesale cost with no markup; the only unavoidable cost |
+| Domain | `bemerickexpress.org` via **Cloudflare Registrar** | **~US$10–15 / year** | Sold at wholesale cost with no markup; the only unavoidable cost |
 
 **Total: US$0/month + about US$10–15/year for the domain.**
 Until the domain is bought, the site runs on a free `*.workers.dev` address.
 
 ### About the domain
-- **Recommended:** `bemerickexpress.com`. It's global, trusted and matches the masthead.
+- **Recommended:** `bemerickexpress.org`. It's global, trusted and matches the masthead.
 - **Optional later:** `bemerickexpress.co.ug` / `bxnews.co.ug` (from a Ugandan registrar, usually more expensive per year) redirecting to the `.com`. This protects the brand locally.
 - Check availability in the Cloudflare dashboard → *Domain Registration*. Buy it **before** announcing the name publicly.
 - Free domains (e.g. `.tk`-style) are **not** suitable for a professional publication: they are often blocked, flagged as spam, or reclaimed.
@@ -65,7 +65,7 @@ flowchart LR
     CF -->|cache miss| W["Cloudflare Worker<br/>Next.js via OpenNext"]
     W -->|SQL over HTTPS| N[("Neon Postgres<br/>articles · users · audit")]
     W --> R2[("Cloudflare R2<br/>photos")]
-    R -->|images| IMG["img.bemerickexpress.com<br/>(R2 public bucket, cached)"]
+    R -->|images| IMG["img.bemerickexpress.org<br/>(R2 public bucket, cached)"]
     YT["YouTube<br/>live & bulletins"] -.embed on tap.-> R
     S["Staff<br/>/newsroom"] -->|login| W
     W -->|email| E["Resend"]
@@ -109,7 +109,7 @@ Next.js runs on Cloudflare Workers using the **OpenNext Cloudflare adapter** (`@
 | Layout shift (CLS) | **< 0.1** (all ad and image slots have reserved sizes) |
 | Fonts | 2 families, ≤ 5 files, self-hosted, `font-display: swap` |
 
-**Image pipeline ($0):** photos are resized **in the newsroom browser at upload time** into WebP at 480, 960 and 1600px widths. All three are stored in R2 and served via `img.bemerickexpress.com` through Cloudflare's cache. The page then uses `srcset` so a phone downloads the 480/960 version, not the original 5 MB camera file.
+**Image pipeline ($0):** photos are resized **in the newsroom browser at upload time** into WebP at 480, 960 and 1600px widths. All three are stored in R2 and served via `img.bemerickexpress.org` through Cloudflare's cache. The page then uses `srcset` so a phone downloads the 480/960 version, not the original 5 MB camera file.
 
 ---
 
@@ -259,7 +259,7 @@ Launch with **Admin** (D-010). **Editor** and **Writer** exist from day one so s
 |-------------|-----|----------|---------|
 | Local | `localhost:3000` | Neon branch `dev` | Development |
 | Preview | `*.workers.dev` (per branch) | Neon branch `dev` | Test before going live |
-| Production | `bemerickexpress.com` | Neon branch `main` | The real site |
+| Production | `bemerickexpress.org` | Neon branch `main` | The real site |
 
 ---
 

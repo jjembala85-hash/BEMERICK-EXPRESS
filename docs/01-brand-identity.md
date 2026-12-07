@@ -161,7 +161,7 @@ Keep body lines at **60–75 characters** (max-width about 680px).
 1. Lead photo, full bleed, with a **Deep Lake gradient** from the bottom so text is always readable.
 2. **Section kicker** in Crane Gold caps (e.g. `BUSINESS`).
 3. **Headline** in Newsreader Bold, white, max 3 lines (auto-shrink).
-4. **Brand bar** at the bottom: BX mark + `bemerickexpress.com`.
+4. **Brand bar** at the bottom: BX mark + `bemerickexpress.org`.
 5. **Photo credit** small, bottom-right (legal requirement, see Blueprint §11).
 
 ---
