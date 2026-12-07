@@ -1,7 +1,7 @@
-// Site-wide addresses. The domain is not bought yet (Q-001), so the public
-// address comes from Vercel until NEXT_PUBLIC_SITE_URL is set.
+// Site-wide addresses. Production sets NEXT_PUBLIC_SITE_URL=https://bemerickexpress.org
+// (D-053); without it the address comes from Vercel, or localhost in development.
 
-/** Full public address, e.g. https://bemerickexpress.vercel.app (no trailing slash). */
+/** Full public address, e.g. https://bemerickexpress.org (no trailing slash). */
 export function siteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/+$/, "");
@@ -10,7 +10,7 @@ export function siteUrl() {
   return `http://localhost:${process.env.PORT ?? 3000}`;
 }
 
-/** "bemerickexpress.vercel.app": printed on share images. */
+/** "bemerickexpress.org": printed on share images. */
 export function siteHost() {
   return new URL(siteUrl()).host;
 }

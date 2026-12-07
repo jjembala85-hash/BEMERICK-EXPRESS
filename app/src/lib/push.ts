@@ -60,7 +60,7 @@ export async function sendAlertToAll(message: AlertMessage) {
   if (!pushConfigured()) return { sent: 0, removed: 0, failed: 0 };
   const webpush = (await import("web-push")).default;
   // Push services want an https contact address; a local test server is http.
-  const subject = siteUrl().startsWith("https://") ? siteUrl() : "https://bemerickexpress.vercel.app";
+  const subject = siteUrl().startsWith("https://") ? siteUrl() : "https://bemerickexpress.org";
   webpush.setVapidDetails(subject, process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
   const db = getDb();
   const subs = await db.select().from(pushSubscription);

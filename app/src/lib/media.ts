@@ -10,8 +10,9 @@ export const MAX_PHOTO_BYTES = 1_500_000;
 
 // The bucket's own public address (r2.dev). Not a secret. It is slow and meant
 // for testing, so readers get photos through /img on our site instead, cached at
-// Vercel's edge (D-040). Once the domain is bought, set MEDIA_PUBLIC_URL to
-// https://img.<domain> (Cloudflare's network) and /img is no longer used.
+// Vercel's edge (D-040). Production and Preview set MEDIA_PUBLIC_URL to
+// https://img.bemerickexpress.org (the bucket on Cloudflare's network, D-053);
+// /img stays for local development and for any old links.
 const R2_PUBLIC_URL = "https://pub-ade49cf4d69b42b3b99c025d69f41570.r2.dev";
 
 /** Photo keys look like photos/2026/11/<uuid>-960.webp: anything else is refused by /img. */
