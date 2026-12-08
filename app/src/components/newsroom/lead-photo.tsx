@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { uploadPhoto, type PickedPhoto } from "@/lib/photo-upload";
 
 export type LeadPhotoValue = PickedPhoto;
@@ -18,6 +18,7 @@ const noSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
 
 /** Lists library photos so a story can reuse one instead of uploading it again. */
 function LibraryPicker({ onPick, onClose }: { onPick: (photo: PickedPhoto) => void; onClose: () => void }) {
+  const searchId = useId();
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -57,9 +58,9 @@ function LibraryPicker({ onPick, onClose }: { onPick: (photo: PickedPhoto) => vo
   return (
     <div className="space-y-3">
       <div className="flex gap-2">
-        <label htmlFor="library-search" className="sr-only">Search photos</label>
+        <label htmlFor={searchId} className="sr-only">Search photos</label>
         <input
-          id="library-search"
+          id={searchId}
           type="search"
           value={query}
           maxLength={100}
@@ -115,6 +116,7 @@ export function LeadPhoto({
   hint = "A wide (landscape) photo works best. It is resized automatically.",
   saveHint = "Save the story to keep photo changes.",
   portrait = false,
+  onChange,
 }: {
   initial?: LeadPhotoValue | null;
   storageReady: boolean;
@@ -124,11 +126,17 @@ export function LeadPhoto({
   saveHint?: string;
   /** Show previews as a small 4:5 portrait (profile photos) instead of a wide story frame. */
   portrait?: boolean;
+  /** Called with the photo whenever one is uploaded or chosen (in-body photos, D-057). */
+  onChange?: (photo: LeadPhotoValue) => void;
 }) {
   const previewClass = portrait
     ? "aspect-[4/5] w-40 rounded-md bg-mist object-cover object-top"
     : "aspect-video w-full rounded-md bg-mist object-cover";
-  const [photo, setPhoto] = useState<LeadPhotoValue | null>(initial ?? null);
+  const [photo, setPhotoState] = useState<LeadPhotoValue | null>(initial ?? null);
+  const setPhoto = (next: LeadPhotoValue | null) => {
+    setPhotoState(next);
+    if (next) onChange?.(next);
+  };
   const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
   const [browsing, setBrowsing] = useState(false);
   const [altText, setAltText] = useState("");
@@ -137,6 +145,7 @@ export function LeadPhoto({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const uid = useId();
 
   // Free the temporary preview when it is replaced or the editor closes.
   useEffect(() => {
@@ -193,7 +202,7 @@ export function LeadPhoto({
   return (
     <div className="rounded-lg border border-mist bg-surface p-4">
       <p className={labelClass}>{label}</p>
-      <input type="hidden" name={fieldName} value={photo?.id ?? ""} />
+      {fieldName && <input type="hidden" name={fieldName} value={photo?.id ?? ""} />}
 
       {browsing && !picked && (
         <LibraryPicker
@@ -233,9 +242,9 @@ export function LeadPhoto({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={picked.url} alt="" className={previewClass} />
           <div>
-            <label htmlFor="photo-alt" className={labelClass}>Description (alt text)</label>
+            <label htmlFor={`${uid}-alt`} className={labelClass}>Description (alt text)</label>
             <input
-              id="photo-alt"
+              id={`${uid}-alt`}
               value={altText}
               onChange={(e) => setAltText(e.target.value)}
               onKeyDown={noSubmit}
@@ -245,9 +254,9 @@ export function LeadPhoto({
             />
           </div>
           <div>
-            <label htmlFor="photo-credit" className={labelClass}>Credit</label>
+            <label htmlFor={`${uid}-credit`} className={labelClass}>Credit</label>
             <input
-              id="photo-credit"
+              id={`${uid}-credit`}
               value={credit}
               onChange={(e) => setCredit(e.target.value)}
               onKeyDown={noSubmit}
@@ -257,9 +266,9 @@ export function LeadPhoto({
             />
           </div>
           <div>
-            <label htmlFor="photo-caption" className={labelClass}>Caption (optional)</label>
+            <label htmlFor={`${uid}-caption`} className={labelClass}>Caption (optional)</label>
             <input
-              id="photo-caption"
+              id={`${uid}-caption`}
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               onKeyDown={noSubmit}

@@ -1,7 +1,7 @@
 // Photo library queries (newsroom only).
 import { desc, eq, ilike, or, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { ad, article, articleRevision, media, staffProfile, user } from "@/db/schema";
+import { ad, article, articleRevision, articleTranslation, media, staffProfile, user } from "@/db/schema";
 import { mediaUrl, smallestKey } from "@/lib/media";
 
 export const LIBRARY_PAGE_SIZE = 24;
@@ -64,16 +64,22 @@ export async function searchPhotos({ q = "", page = 1 }: { q?: string; page?: nu
   return { photos, hasMore: rows.length > LIBRARY_PAGE_SIZE };
 }
 
+/** True when a story body (Tiptap JSON) contains this photo as an in-body photo (D-057). */
+const inBody = (body: typeof articleTranslation.body | typeof articleRevision.body, id: string) =>
+  sql`jsonb_path_exists(${body}, '$.** ? (@.type == "bxPhoto" && @.attrs.mediaId == $id)', jsonb_build_object('id', ${id}::text))`;
+
 /** True when a story, a kept past version or a staff profile shows the photo, so it must not be deleted. */
 export async function isPhotoInUse(id: string) {
   const db = getDb();
-  const [[current], [past], [profile], [advert]] = await Promise.all([
+  const [[current], [past], [profile], [advert], [inText], [inPastText]] = await Promise.all([
     db.select({ id: article.id }).from(article).where(eq(article.leadMediaId, id)).limit(1),
     db.select({ id: articleRevision.id }).from(articleRevision).where(eq(articleRevision.leadMediaId, id)).limit(1),
     db.select({ id: staffProfile.userId }).from(staffProfile).where(eq(staffProfile.photoMediaId, id)).limit(1),
     db.select({ id: ad.id }).from(ad).where(eq(ad.mediaId, id)).limit(1),
+    db.select({ id: articleTranslation.articleId }).from(articleTranslation).where(inBody(articleTranslation.body, id)).limit(1),
+    db.select({ id: articleRevision.id }).from(articleRevision).where(inBody(articleRevision.body, id)).limit(1),
   ]);
-  return Boolean(current || past || profile || advert);
+  return Boolean(current || past || profile || advert || inText || inPastText);
 }
 
 /** Staff whose profile photo this is. */

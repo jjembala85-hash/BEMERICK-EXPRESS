@@ -163,7 +163,7 @@ async function Story({ params }: { params: Props["params"] }) {
       )}
 
       <div className="mt-7 font-serif text-[1.15rem] leading-[1.7] text-ink sm:text-xl sm:leading-[1.7]">
-        <RichText doc={story.body} />
+        <RichText doc={story.body} photos={story.bodyPhotos} />
       </div>
 
       {story.corrections.length > 0 && (

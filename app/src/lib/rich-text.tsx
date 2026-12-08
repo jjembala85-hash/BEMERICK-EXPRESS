@@ -1,7 +1,14 @@
 // Story bodies are stored as Tiptap JSON. This renders them to React on the
 // server using an allow-list: anything not listed here is dropped, and no raw
-// HTML is ever injected.
+// HTML is ever injected. In-body photos (D-057) are shown only when the page
+// passes the photo, looked up from the library by its id.
 import type { ReactNode } from "react";
+import { PhotoFrame } from "@/components/photo";
+import type { Photo } from "@/lib/media";
+import { BODY_PHOTO_NODE, bodyPhotoId } from "@/lib/body-photos";
+
+/** Photo id → photo, from getBodyPhotos(). */
+export type BodyPhotos = Record<string, Photo>;
 
 export type RichNode = {
   type?: string;
@@ -56,8 +63,8 @@ function renderText(node: RichNode, key: number): ReactNode {
   return <span key={key}>{out}</span>;
 }
 
-function renderNode(node: RichNode, key: number): ReactNode {
-  const children = (node.content ?? []).map(renderNode);
+function renderNode(node: RichNode, key: number, photos: BodyPhotos): ReactNode {
+  const children = (node.content ?? []).map((child, i) => renderNode(child, i, photos));
   switch (node.type) {
     case "text":
       return renderText(node, key);
@@ -87,13 +94,27 @@ function renderNode(node: RichNode, key: number): ReactNode {
       return <br key={key} />;
     case "horizontalRule":
       return <hr key={key} className="my-8 border-mist" />;
+    case BODY_PHOTO_NODE: {
+      const id = bodyPhotoId(node);
+      const photo = id ? photos[id] : undefined;
+      if (!photo) return null;
+      return (
+        <figure key={key} className="my-8">
+          <PhotoFrame photo={photo} sizes="(min-width: 44rem) 42rem, 100vw" className="rounded-md" />
+          <figcaption className="mt-2 font-sans text-sm leading-snug text-slate">
+            {photo.caption && <span className="text-ink">{photo.caption} </span>}
+            <span>Photo: {photo.credit}</span>
+          </figcaption>
+        </figure>
+      );
+    }
     default:
       return null;
   }
 }
 
-export function RichText({ doc }: { doc: unknown }) {
+export function RichText({ doc, photos = {} }: { doc: unknown; photos?: BodyPhotos }) {
   const root = doc as RichNode | null;
   if (!root || root.type !== "doc") return null;
-  return <>{(root.content ?? []).map(renderNode)}</>;
+  return <>{(root.content ?? []).map((node, i) => renderNode(node, i, photos))}</>;
 }

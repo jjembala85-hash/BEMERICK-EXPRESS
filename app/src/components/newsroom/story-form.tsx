@@ -169,7 +169,7 @@ export function StoryForm({
         </div>
         <div>
           <span className={labelClass}>Story</span>
-          <RichTextEditor name="body" initial={values.body} editable={editable} />
+          <RichTextEditor name="body" initial={values.body} editable={editable} storageReady={storageReady} />
         </div>
       </div>
 

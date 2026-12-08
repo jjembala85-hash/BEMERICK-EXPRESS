@@ -7,6 +7,7 @@ import { article, articleRevision, user } from "@/db/schema";
 import { requireStaff } from "@/lib/session";
 import { can } from "@/lib/permissions";
 import { RichText } from "@/lib/rich-text";
+import { getBodyPhotos } from "@/lib/queries/body-photos";
 import { formatEAT } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Past version" };
@@ -42,6 +43,7 @@ export default async function RevisionPage({ params }: PageProps<"/newsroom/stor
     .limit(1);
   if (!rev) notFound();
   if (rev.storyOwner !== staff.id && !can(staff.role, "article.edit_any")) notFound();
+  const photos = await getBodyPhotos(rev.body);
 
   return (
     <>
@@ -54,7 +56,7 @@ export default async function RevisionPage({ params }: PageProps<"/newsroom/stor
         <h1 className="font-serif text-[2rem] font-bold leading-tight text-ink">{rev.headline}</h1>
         {rev.standfirst && <p className="mt-3 font-serif text-xl italic text-slate">{rev.standfirst}</p>}
         <div className="mt-6 font-serif text-[1.15rem] leading-[1.7] text-ink">
-          <RichText doc={rev.body} />
+          <RichText doc={rev.body} photos={photos} />
         </div>
       </article>
     </>

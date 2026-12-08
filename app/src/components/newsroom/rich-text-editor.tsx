@@ -1,24 +1,73 @@
 "use client";
 
-import { useEditor, EditorContent, type Editor, type JSONContent } from "@tiptap/react";
+import { useEditor, EditorContent, Node, type Editor, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useState } from "react";
+import { BODY_PHOTO_NODE } from "@/lib/body-photos";
+import { LeadPhoto, type LeadPhotoValue } from "./lead-photo";
 
 const EMPTY_DOC = { type: "doc", content: [{ type: "paragraph" }] };
+
+/**
+ * A photo inside the story text (D-057). Only mediaId matters to the public page,
+ * which looks the photo up in the library; the other attributes are just for the
+ * preview here in the editor.
+ */
+const BodyPhoto = Node.create({
+  name: BODY_PHOTO_NODE,
+  group: "block",
+  atom: true,
+  draggable: true,
+  selectable: true,
+  addAttributes() {
+    return {
+      mediaId: { default: null },
+      previewUrl: { default: null },
+      alt: { default: "" },
+      credit: { default: "" },
+    };
+  },
+  parseHTML() {
+    return [
+      {
+        tag: "figure[data-bx-photo]",
+        getAttrs: (el) => ({
+          mediaId: el.getAttribute("data-bx-photo"),
+          previewUrl: el.querySelector("img")?.getAttribute("src") ?? null,
+          alt: el.querySelector("img")?.getAttribute("alt") ?? "",
+          credit: el.getAttribute("data-credit") ?? "",
+        }),
+      },
+    ];
+  },
+  renderHTML({ node }) {
+    const { mediaId, previewUrl, alt, credit } = node.attrs as Record<string, string | null>;
+    return [
+      "figure",
+      { "data-bx-photo": mediaId ?? "", "data-credit": credit ?? "", class: "my-4 rounded-md border border-mist bg-paper p-2" },
+      ["img", { src: previewUrl ?? "", alt: alt ?? "", class: "aspect-video w-full rounded bg-mist object-cover" }],
+      ["figcaption", { class: "mt-1 font-sans text-xs text-slate" }, `Photo in the story · ${credit ?? ""}`],
+    ];
+  },
+});
 
 export function RichTextEditor({
   name,
   initial,
   editable = true,
+  storageReady = false,
 }: {
   name: string;
   initial: unknown;
   editable?: boolean;
+  /** Whether new photos can be uploaded (choosing from the library always works). */
+  storageReady?: boolean;
 }) {
   const start: JSONContent =
     initial && typeof initial === "object" && "type" in initial ? (initial as JSONContent) : EMPTY_DOC;
   const [json, setJson] = useState(() => JSON.stringify(start));
   const [words, setWords] = useState(0);
+  const [addingPhoto, setAddingPhoto] = useState(false);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -31,6 +80,7 @@ export function RichTextEditor({
         underline: false,
         link: { openOnClick: false, autolink: true, protocols: ["http", "https", "mailto"] },
       }),
+      BodyPhoto,
     ],
     content: start,
     editable,
@@ -49,7 +99,29 @@ export function RichTextEditor({
 
   return (
     <div className="rounded-md border border-mist bg-surface focus-within:border-lake-ink">
-      {editable ? <Toolbar editor={editor} /> : null}
+      {editable ? <Toolbar editor={editor} onPhoto={() => setAddingPhoto((open) => !open)} photoOpen={addingPhoto} /> : null}
+      {editable && addingPhoto && editor && (
+        <div className="border-b border-mist bg-paper p-3">
+          <LeadPhoto
+            fieldName=""
+            storageReady={storageReady}
+            label="Add a photo to the story text"
+            hint="It goes where the cursor is. Its caption and credit show under it, as in the library."
+            saveHint=""
+            onChange={(photo: LeadPhotoValue) => {
+              editor
+                .chain()
+                .focus()
+                .insertContent({
+                  type: BODY_PHOTO_NODE,
+                  attrs: { mediaId: photo.id, previewUrl: photo.previewUrl, alt: photo.altText, credit: photo.credit },
+                })
+                .run();
+              setAddingPhoto(false);
+            }}
+          />
+        </div>
+      )}
       <EditorContent editor={editor} />
       <div className="border-t border-mist px-4 py-1.5 text-right text-xs text-slate">{words} words</div>
       <input type="hidden" name={name} value={json} />
@@ -62,7 +134,7 @@ function countWords(text: string) {
   return t ? t.split(/\s+/).length : 0;
 }
 
-function Toolbar({ editor }: { editor: Editor | null }) {
+function Toolbar({ editor, onPhoto, photoOpen }: { editor: Editor | null; onPhoto: () => void; photoOpen: boolean }) {
   if (!editor) return <div className="h-11 border-b border-mist" />;
 
   const setLink = () => {
@@ -85,6 +157,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
     { label: "• List", title: "Bullet list", active: editor.isActive("bulletList"), run: () => editor.chain().focus().toggleBulletList().run() },
     { label: "1. List", title: "Numbered list", active: editor.isActive("orderedList"), run: () => editor.chain().focus().toggleOrderedList().run() },
     { label: "Link", title: "Add or remove a link", active: editor.isActive("link"), run: setLink },
+    { label: "Photo", title: "Add a photo in the text", active: photoOpen, run: onPhoto },
     { label: "↶", title: "Undo", run: () => editor.chain().focus().undo().run() },
     { label: "↷", title: "Redo", run: () => editor.chain().focus().redo().run() },
   ];

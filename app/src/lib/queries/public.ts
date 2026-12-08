@@ -30,6 +30,7 @@ import {
   tag,
 } from "@/db/schema";
 import { toPhoto } from "@/lib/media";
+import { getBodyPhotos } from "@/lib/queries/body-photos";
 import { eatDay } from "@/lib/ad-stats";
 import { assembleHomepage } from "@/lib/homepage";
 import { PUBLIC_CONTENT_TAG } from "@/lib/cache-tags";
@@ -279,7 +280,9 @@ async function getStoryCached(at: number, sectionSlug: string, slug: string, lan
     .where(eq(articleCorrection.articleId, story.id))
     .orderBy(asc(articleCorrection.createdAt));
 
-  return { ...story, photo: toPhoto(story.photo), authors, tags, corrections };
+  const bodyPhotos = await getBodyPhotos(story.body);
+
+  return { ...story, photo: toPhoto(story.photo), bodyPhotos, authors, tags, corrections };
 }
 
 /** Latest corrections on stories readers can see, for the public Corrections page. */
