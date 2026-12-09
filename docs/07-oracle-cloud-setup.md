@@ -114,6 +114,6 @@ On day one of the spike, Claude creates the server with you, in about 30 minutes
 
 ## Records
 
-- Account name (tenancy) and home region are recorded here once created: **tenancy:** `jjembala85` · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** 28 Nov 2026 (Free Tier; 30-day trial credit ends about 28 Dec 2026) · **Budget:** `bxnews`, monthly, US$1, root compartment with email alert rule · **Payment method added, Pay-As-You-Go upgrade, two-step sign-in:** done (owner confirmed 1 Dec 2026)
+- Account name (tenancy) and home region are recorded here once created: **tenancy:** `jjembala85` · **home region:** South Africa Central (Johannesburg), `af-johannesburg-1` (console open, 30 Nov 2026) · **created:** 28 Nov 2026 (Free Tier; 30-day trial credit ends about 28 Dec 2026) · **Budget:** `bxnews`, monthly, US$1, root compartment with email alert rule · **Payment method added, two-step sign-in:** done (owner confirmed 1 Dec 2026) · **Pay-As-You-Go upgrade:** NOT done: on 9 Dec 2026 Oracle's API still reported the account as `FREE_TRIAL`. Owner chose to upgrade on 9 Dec, because free trial accounts in Johannesburg kept getting "Out of host capacity" (D-056)
 - The tenancy OCID, CSI number and storage namespace are in the console (Tenancy details); they are not secret, but are kept out of this public file.
 - Never write passwords, card details or keys in this file.
