@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { article, articleTranslation, section, user } from "@/db/schema";
 import { requireStaff } from "@/lib/session";
@@ -35,6 +35,8 @@ export default async function StoriesPage() {
       sectionName: section.name,
       sectionSlug: section.slug,
       author: user.name,
+      // Made by the news bot from a lead and not yet saved by anyone (D-061).
+      botDraft: sql<boolean>`(${article.status} = 'draft' and exists (select 1 from news_lead nl where nl.article_id = ${article.id} and nl.status = 'new'))`,
     })
     .from(article)
     .innerJoin(articleTranslation, eq(articleTranslation.articleId, article.id))
@@ -71,7 +73,7 @@ export default async function StoriesPage() {
                   {r.headline}
                 </Link>
                 <p className="mt-0.5 text-sm text-slate">
-                  {r.sectionName} · {r.author} · {formatEAT(r.updatedAt)}
+                  {r.sectionName} · {r.botDraft ? "News bot draft, check before publishing" : r.author} · {formatEAT(r.updatedAt)}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">

@@ -20,6 +20,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
   const sp = await searchParams;
   const view: View = (VIEWS as readonly string[]).includes(String(sp.view)) ? (sp.view as View) : "new";
   const editor = can(staff.role, "article.review");
+  const seeAllStories = can(staff.role, "article.edit_any");
 
   const leads = await getDb()
     .select({
@@ -34,6 +35,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
       breaking: newsLead.breaking,
       reportedAt: newsLead.reportedAt,
       articleId: newsLead.articleId,
+      takenBy: newsLead.takenBy,
       takenByName: user.name,
     })
     .from(newsLead)
@@ -47,8 +49,9 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
       <h1 className="font-serif text-3xl font-bold text-ink">News leads</h1>
       <p className="mt-1 max-w-3xl text-slate">
         Every 2 hours the news bot reads trusted Ugandan and international outlets and lists only the newsworthy events here (at most 6
-        stories and 2 videos a run). It never publishes. Check the facts with the sources, write the story in your own words and send it
-        through review as usual. A lead moves to “Being written” once its draft is saved. Leads nobody takes are cleared after 7 days.
+        stories and 2 videos a run), and saves each one as a draft for editors. It never publishes. Check the facts with the sources,
+        write the story in your own words and send it through review as usual. A lead moves to “Being written” once someone saves its
+        draft. Leads and bot drafts nobody touches are cleared after 7 days.
       </p>
 
       <nav aria-label="Lead lists" className="mt-6 flex flex-wrap gap-2 border-b border-mist pb-3">
@@ -78,6 +81,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
                 {l.breaking && <span className="rounded bg-ember px-1.5 text-xs font-bold text-white">BREAKING?</span>}
                 {l.kind === "video" && <span className="rounded bg-mist px-1.5 text-xs font-bold text-ink">VIDEO · bulletin</span>}
+                {view === "new" && l.articleId && <span className="rounded border border-lake-ink px-1.5 text-xs font-bold text-lake-ink">DRAFT READY</span>}
                 <span className="font-semibold text-ink">{getSection(l.sectionSlug)?.name ?? l.sectionSlug}</span>
                 <span className="text-slate">{l.sources.length > 1 ? `${l.sources.length} outlets` : l.source}</span>
                 <time dateTime={l.reportedAt.toISOString()} className="ml-auto text-slate">{formatEAT(l.reportedAt)}</time>
@@ -107,12 +111,22 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {view === "new" && (
                   <>
-                    <Link
-                      href={`/newsroom/stories/new?lead=${l.id}`}
-                      className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-deep"
-                    >
-                      {l.kind === "video" ? "Make a bulletin" : "Write it"}
-                    </Link>
+                    {l.articleId && seeAllStories ? (
+                      // The bot's draft (D-061): an editor checks, rewrites and publishes it.
+                      <Link
+                        href={`/newsroom/stories/${l.articleId}`}
+                        className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-deep"
+                      >
+                        Check the draft
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/newsroom/stories/new?lead=${l.id}`}
+                        className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-deep"
+                      >
+                        {l.kind === "video" ? "Make a bulletin" : "Write it"}
+                      </Link>
+                    )}
                     {editor && (
                       <form action={dismissLead}>
                         <input type="hidden" name="leadId" value={l.id} />
@@ -122,7 +136,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
                   </>
                 )}
                 {view !== "new" && l.takenByName && <span className="text-sm text-slate">{view === "taken" ? "Taken" : "Dismissed"} by {l.takenByName}</span>}
-                {l.articleId && (
+                {view !== "new" && l.articleId && (seeAllStories || l.takenBy === staff.id) && (
                   <Link href={`/newsroom/stories/${l.articleId}`} className="text-sm font-semibold text-lake-ink hover:underline">Open the story</Link>
                 )}
               </div>

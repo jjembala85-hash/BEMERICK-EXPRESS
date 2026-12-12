@@ -343,10 +343,13 @@ type DocNode = { type: string; text?: string; content?: DocNode[]; marks?: { typ
  * Starting body for a draft made from a lead: a note to the writer and the
  * source links. The writer replaces it with their own reporting.
  */
+/** Starts the source's own paragraph in a lead draft; a story cannot go to review or readers while it is still there (D-061). */
+export const LEAD_PARAGRAPH_MARK = "Lead (from the source, rewrite in your own words before publishing):";
+
 export function leadDraftBody(lead: { summary: string; sources: { name: string; url: string }[] }): DocNode {
   const content: DocNode[] = [];
   if (lead.summary) {
-    content.push({ type: "paragraph", content: [{ type: "text", text: `Lead (from the source, rewrite in your own words before publishing): ${lead.summary}` }] });
+    content.push({ type: "paragraph", content: [{ type: "text", text: `${LEAD_PARAGRAPH_MARK} ${lead.summary}` }] });
   }
   const links: DocNode[] = [{ type: "text", text: "Sources: " }];
   lead.sources.forEach((s, i) => {

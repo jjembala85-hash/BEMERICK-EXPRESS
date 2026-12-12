@@ -3,7 +3,8 @@
 //   npx tsx scripts/collect-news.ts --dry-run     (prints, saves nothing)
 //   DATABASE_URL=... npx tsx scripts/collect-news.ts
 // Reads public feeds, keeps only newsworthy events (at most 6 stories and 2
-// videos a run) and saves them as leads for editors. It never publishes.
+// videos a run) and saves them as leads for editors. Each new lead also becomes a
+// DRAFT story (D-061) for an editor to check, rewrite and publish. It never publishes.
 
 const dryRun = process.argv.includes("--dry-run");
 if (!dryRun && !process.env.DATABASE_URL) {
@@ -47,12 +48,16 @@ async function main() {
   if (dryRun || !db) return;
   const saved = await db.save(leads);
   console.log(`Saved ${saved} new lead(s) for the newsroom.`);
+  const { drafted, cleared } = await db.makeDrafts();
+  console.log(`Made ${drafted} draft(s) for editors${cleared ? `; cleared ${cleared} untouched draft(s) older than 7 days` : ""}.`);
 }
 
 async function loadDb() {
   const { getDb } = await import("../src/db");
   const { newsLead, articleTranslation } = await import("../src/db/schema");
-  const { gt, sql } = await import("drizzle-orm");
+  const { and, eq, gt, isNull, sql } = await import("drizzle-orm");
+  const { leadDraftBody } = await import("../src/lib/news-leads");
+  const { slugify } = await import("../src/lib/slug");
   const db = getDb();
   return {
     /** Headlines of the last 3 days' leads and stories, so repeats are skipped. */
@@ -88,6 +93,24 @@ async function loadDb() {
       // Leads nobody acted on are cleared after 7 days, handled ones after 30.
       await db.execute(sql`delete from news_lead where (status = 'new' and created_at < now() - interval '7 days') or created_at < now() - interval '30 days'`);
       return rows.length;
+    },
+    /**
+     * Drafts for new leads (D-061), through the database function bx_lead_to_draft: the
+     * bot's login has no rights on story tables. Drafts nobody saved in 7 days are removed.
+     */
+    async makeDrafts(): Promise<{ drafted: number; cleared: number }> {
+      const open = await db
+        .select({ id: newsLead.id, title: newsLead.title, summary: newsLead.summary, sources: newsLead.sources })
+        .from(newsLead)
+        .where(and(eq(newsLead.status, "new"), isNull(newsLead.articleId), gt(newsLead.createdAt, sql`now() - interval '2 days'`)));
+      let drafted = 0;
+      for (const l of open) {
+        const body = leadDraftBody({ summary: l.summary ?? "", sources: l.sources });
+        const result = await db.execute(sql`select bx_lead_to_draft(${l.id}::uuid, ${JSON.stringify(body)}::jsonb, ${slugify(l.title)}) as id`);
+        if ((result.rows[0] as { id: string | null } | undefined)?.id) drafted++;
+      }
+      const cleared = await db.execute(sql`select bx_clear_stale_lead_drafts() as n`);
+      return { drafted, cleared: Number((cleared.rows[0] as { n: number } | undefined)?.n ?? 0) };
     },
   };
 }

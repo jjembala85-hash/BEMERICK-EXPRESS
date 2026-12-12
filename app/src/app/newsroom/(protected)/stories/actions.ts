@@ -26,6 +26,7 @@ import { parseBody } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
 import { parseTags, type TagInput } from "@/lib/tags";
 import { parseYouTubeId } from "@/lib/youtube";
+import { LEAD_PARAGRAPH_MARK } from "@/lib/news-leads";
 import { importYouTubeStill } from "@/lib/youtube-still";
 import { ensureTags } from "@/lib/queries/tags";
 import {
@@ -236,6 +237,20 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
       )[0]?.standfirst;
     if (!standfirst) return { error: "Add a standfirst (one-sentence summary) first." };
 
+    // A lead draft's source paragraph must be rewritten and deleted first (D-061).
+    const body =
+      content?.body ??
+      (
+        await db
+          .select({ body: articleTranslation.body })
+          .from(articleTranslation)
+          .where(and(eq(articleTranslation.articleId, id), eq(articleTranslation.lang, "en")))
+          .limit(1)
+      )[0]?.body;
+    if (JSON.stringify(body ?? "").includes(LEAD_PARAGRAPH_MARK)) {
+      return { error: "Delete the lead paragraph copied from the source (it starts “Lead (from the source…”) after writing the story in your own words." };
+    }
+
     // A video bulletin needs its video before an editor or readers see it.
     const video = content
       ? { type: content.type, youtubeVideoId: content.youtubeVideoId }
@@ -421,6 +436,10 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
       : []),
     ...tagRows(),
     ...revisionInsert(),
+    // A person saved the news bot's draft (D-061): its lead is now being written by them.
+    ...(content
+      ? [db.update(newsLead).set({ status: "taken", takenBy: staff.id }).where(and(eq(newsLead.articleId, articleId), eq(newsLead.status, "new")))]
+      : []),
     ...(note && action
       ? [db.insert(editorialNote).values({ articleId, authorId: staff.id, kind: action, body: note })]
       : []),

@@ -45,6 +45,7 @@ const labels: Record<string, string> = {
   "tag.delete": "deleted a tag",
   "inbox.delete": "deleted a reader message",
   "lead.take": "started a story from a news lead",
+  "lead.draft": "made a draft from a news lead (news bot)",
   "staff.invite": "added a staff member",
   "staff.new_link": "made a new sign-in link",
   "staff.set_password": "set their password from an invite link",
