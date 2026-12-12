@@ -21,6 +21,8 @@ so every one of them is tracked in git.
 | `publish-stories.mjs` | Publishes stories and bulletins from a JSON file, exactly as the newsroom's "Publish now" would. Skips any headline that already exists. Try with `--dry-run` first. |
 | `add-live-streams.mjs` | Puts YouTube live streams on air (edit the list inside first). |
 | `list-recent-stories.mjs` | Lists stories published in the last 12 days (or `N` days), to avoid repeats. |
+| `edit-story-text.mjs` | Replaces one exact piece of text in a live story, with a revision and audit entry. |
+| `owner-approved-cleanup-2026-12-12.mjs` | Record of the 12 Dec clean-up (D-060): BX News Desk byline, 7 section moves, tag merges and capitals. Already run. |
 | `published/<date>/` | The story files published on that date, one per section, kept as a record. |
 
 Story file format (a JSON list):
