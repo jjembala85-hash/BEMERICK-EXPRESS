@@ -109,6 +109,9 @@ function cleanUrl(raw: string | null): string | null {
   }
 }
 
+/** Betting tips, horoscopes and similar pages are not news. */
+const JUNK = /(predictions?|betting|odds|tips and|free tips|horoscopes?|lottery|jackpot|live stream free|how to watch)/i;
+
 const SOCIAL = /^(facebook|youtube|x|twitter|tiktok|instagram|linkedin|threads|reddit)(\.com)?$/i;
 
 /** "Nile Post", "Nilepost" and "nilepost.co.ug" are the same outlet. */
@@ -123,7 +126,7 @@ export function parseFeed(xml: string, feed: Feed): FeedItem[] {
   for (const block of blocks) {
     let title = decodeText(tag(block, "title") ?? "");
     const url = cleanUrl(tag(block, "link")) ?? cleanUrl(attr(block, "link", "href"));
-    if (!title || !url) continue;
+    if (!title || !url || JUNK.test(title)) continue;
     let source = feed.name;
     if (feed.aggregator) {
       const named = tag(block, "source");

@@ -26,6 +26,7 @@ test("reads RSS, Google News and YouTube feeds", () => {
   assert.equal(g[0].title, "Cranes beat Kenya in qualifier");
   assert.equal(parseFeed(`<item><title>Post about the Cranes match today</title><link>https://news.google.com/x</link><source url="https://facebook.com">Facebook</source></item>`, gn).length, 0);
   assert.equal(outletKey("Nile Post"), outletKey("nilepost.co.ug"));
+  assert.equal(parseFeed(`<item><title>Uganda vs Kuwait, free match prediction 13 December 2026</title><link>https://x.org/p</link></item>`, local).length, 0);
 
   const v = parseFeed(`<entry><id>yt:video:abcdefghijk</id><yt:videoId>abcdefghijk</yt:videoId><title>NTV Tonight news</title><link rel="alternate" href="https://www.youtube.com/watch?v=abcdefghijk"/><published>2026-12-12T15:00:00+00:00</published></entry>
     <entry><yt:videoId>bad</yt:videoId><title>x</title><link href="https://www.youtube.com/watch?v=bad"/></entry>`, yt);
