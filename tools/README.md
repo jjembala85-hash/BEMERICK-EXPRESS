@@ -57,6 +57,8 @@ Credit format: `Author / Wikimedia Commons, licence (file photo)`. The site show
 | `fix-file-photo-credits.mjs` | Changes "File photo: Author / …" credits to the house format. |
 | `browser-test-body-photos.mjs` | Browser test of the editor's in-story Photo button. |
 | `browser-test-news-leads.mjs` | Browser test of Newsroom → News leads. |
+| `find-repeated-sources.mjs` | Lists stories whose Sources line names the same outlet twice (read only). |
+| `system-check-2026-12-12-cleanup.mjs` | Record of the 12 Dec clean-up (D-059): cleared the old homepage lead pin, deleted 2 test photos. Already run. |
 
 The browser tests need the app built and started on port 3100
 (`npm run build` then `npx next start -p 3100` in `app/`), Microsoft Edge, and
