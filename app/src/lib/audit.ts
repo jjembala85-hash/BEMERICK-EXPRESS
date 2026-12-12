@@ -52,6 +52,7 @@ const labels: Record<string, string> = {
   "staff.change_role": "changed a staff role",
   "staff.deactivate": "deactivated an account",
   "staff.reactivate": "reactivated an account",
+  "staff.delete": "removed an account",
   "staff.reset_two_factor": "reset two-step sign-in for",
   "security.two_factor_on": "turned on two-step sign-in",
   "security.two_factor_off": "turned off two-step sign-in",

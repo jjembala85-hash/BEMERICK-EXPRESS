@@ -62,6 +62,7 @@ Credit format: `Author / Wikimedia Commons, licence (file photo)`. The site show
 | `browser-test-body-photos.mjs` | Browser test of the editor's in-story Photo button. |
 | `browser-test-news-leads.mjs` | Browser test of Newsroom → News leads. |
 | `browser-test-video-player.mjs` | Browser test of the video player: small window, Back to video, Close, stops when leaving. |
+| `remove-test-accounts.mjs` | Removes leftover "E2E Writer/Editor" browser-test sign-ins (never one with stories). Run on live 12 Dec 2026. |
 | `find-repeated-sources.mjs` | Lists stories whose Sources line names the same outlet twice (read only). |
 | `system-check-2026-12-12-cleanup.mjs` | Record of the 12 Dec clean-up (D-059): cleared the old homepage lead pin, deleted 2 test photos. Already run. |
 
