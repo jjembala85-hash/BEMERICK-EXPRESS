@@ -3,7 +3,7 @@ import type { StoryCard } from "@/lib/queries/public";
 import { formatEAT } from "@/lib/dates";
 import { PhotoFrame } from "@/components/photo";
 
-/** Video bulletins as cards with a play mark. Posters are our own photos, never YouTube thumbnails. */
+/** Video bulletins as cards with a play mark. Posters are served from our own photo library (a video's picture is copied there first, D-060), never straight from YouTube. */
 export function BulletinGrid({ stories }: { stories: StoryCard[] }) {
   return (
     <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

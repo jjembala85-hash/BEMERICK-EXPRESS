@@ -53,7 +53,12 @@ export function newsArticle(a: ArticleData): Json {
     datePublished: a.published?.toISOString(),
     dateModified: (a.modified ?? a.published)?.toISOString(),
     author: a.authors.length
-      ? a.authors.map((p) => ({ "@type": "Person", name: p.name, url: p.path ? `${base}${p.path}` : undefined }))
+      ? a.authors.map((p) =>
+          // A shared desk byline ("BX News Desk") is the newsroom, not a person (D-060).
+          /\bdesk\b/i.test(p.name)
+            ? { "@type": "Organization", name: p.name, url: p.path ? `${base}${p.path}` : base }
+            : { "@type": "Person", name: p.name, url: p.path ? `${base}${p.path}` : undefined },
+        )
       : [{ "@type": "Organization", name: SITE_NAME, url: base }],
     publisher: { "@id": `${base}/#organization`, "@type": "NewsMediaOrganization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${base}/icons/icon-512.png` } },
     isAccessibleForFree: true,

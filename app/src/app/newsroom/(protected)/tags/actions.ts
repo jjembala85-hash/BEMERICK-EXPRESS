@@ -72,12 +72,12 @@ export async function mergeTag(_prev: TagState, formData: FormData): Promise<Tag
       action: "tag.merge",
       entity: "tag",
       entityId: into.id,
-      details: { merged: from.name, mergedSlug: from.slug, into: into.name },
+      details: { merged: from.name, mergedSlug: from.slug, into: into.name, intoSlug: into.slug },
     }),
   ]);
   publicContentChanged();
   refresh();
-  return { message: `Merged “${from.name}” into “${into.name}”. Its old topic page now shows “Page not found”.` };
+  return { message: `Merged “${from.name}” into “${into.name}”. Its old topic page now sends readers to “${into.name}”.` };
 }
 
 /** Removes a tag from every story and deletes it. Stories themselves are not changed otherwise. */

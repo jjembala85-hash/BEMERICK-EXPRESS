@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
-import { getMostRead, getRelatedStories, getRunningAds, getStory } from "@/lib/queries/public";
+import { findStorySection, getMostRead, getRelatedStories, getRunningAds, getStory } from "@/lib/queries/public";
 import { BackButton } from "@/components/back-button";
 import { StoryView } from "@/components/story-view";
 import { AdBanner } from "@/components/ad-banner";
@@ -10,7 +10,7 @@ import { Kicker, MostRead, StoryList } from "@/components/story-list";
 import { RichText } from "@/lib/rich-text";
 import { formatEAT } from "@/lib/dates";
 import { PhotoFrame } from "@/components/photo";
-import { captionText } from "@/lib/media";
+import { captionText, creditLine } from "@/lib/media";
 import { YouTubePlayer } from "@/components/youtube-player";
 import { shareImagePath } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
@@ -57,7 +57,12 @@ export default function StoryPage({ params }: Props) {
 async function Story({ params }: { params: Props["params"] }) {
   const { section, slug } = await params;
   const [story, ads] = await Promise.all([getStory(section, slug), getRunningAds()]);
-  if (!story) notFound();
+  if (!story) {
+    // Moved to another section: send readers and search engines to the new address (D-060).
+    const movedTo = await findStorySection(slug);
+    if (movedTo && movedTo !== section) permanentRedirect(`/${movedTo}/${slug}`);
+    notFound();
+  }
 
   const path = `/${story.sectionSlug}/${story.slug}`;
   const structured = [
@@ -162,7 +167,7 @@ async function Story({ params }: { params: Props["params"] }) {
           <PhotoFrame photo={story.photo} sizes="(min-width: 44rem) 42rem, 100vw" priority className="rounded-md" />
           <figcaption className="mt-2 text-sm leading-snug text-slate">
             {story.photo.caption && <span className="text-ink">{captionText(story.photo.caption)} </span>}
-            <span>Photo: {story.photo.credit}</span>
+            <span>{creditLine(story.photo.credit)}</span>
           </figcaption>
         </figure>
       )}

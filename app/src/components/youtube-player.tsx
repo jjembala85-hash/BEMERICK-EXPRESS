@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { embedUrl, watchUrl } from "@/lib/youtube";
 
 /**
  * Click-to-load YouTube player (D-003). Until the reader taps, nothing is
  * requested from YouTube: no data used, no Google cookies or tracking.
+ *
+ * While playing (D-060): scrolling the video out of sight shrinks it into a small
+ * window in the corner (Back to video / Close); leaving the page stops it. Next keeps
+ * the previous page alive but hidden, so without this the sound would carry on.
  */
 export function YouTubePlayer({
   videoId,
@@ -20,18 +24,75 @@ export function YouTubePlayer({
   live?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
+  const [mini, setMini] = useState(false);
+  const holderRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  // Out of sight → small window in the corner; back in sight → back in place.
+  useEffect(() => {
+    const holder = holderRef.current;
+    if (!playing || !holder) return;
+    const watcher = new IntersectionObserver(([entry]) => setMini(!entry.isIntersecting), { threshold: 0.2 });
+    watcher.observe(holder);
+    return () => watcher.disconnect();
+  }, [playing]);
+
+  // Leaving the page (or the page being kept hidden) stops the video at once.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!playing || !frame) return;
+    return () => {
+      frame.src = "about:blank";
+      setPlaying(false);
+      setMini(false);
+    };
+  }, [playing]);
 
   if (playing) {
+    const floating = mini;
     return (
-      <div className="aspect-video w-full overflow-hidden rounded-md bg-black">
-        <iframe
-          src={embedUrl(videoId)}
-          title={title}
-          className="size-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
+      <div ref={holderRef} className="aspect-video w-full rounded-md bg-black">
+        <div
+          className={
+            floating
+              ? "fixed bottom-4 right-4 z-50 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-md bg-black shadow-2xl ring-1 ring-black/30"
+              : "size-full overflow-hidden rounded-md"
+          }
+        >
+          <div className={floating ? "aspect-video w-full" : "size-full"}>
+            <iframe
+              ref={frameRef}
+              src={embedUrl(videoId)}
+              title={title}
+              className="size-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          {floating && (
+            <div className="flex items-center justify-between gap-2 bg-ink px-2 py-1.5 text-xs font-semibold text-white">
+              <button
+                type="button"
+                onClick={() => holderRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                className="rounded px-1.5 py-1 hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-crane-gold"
+              >
+                ↑ Back to video
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPlaying(false);
+                  setMini(false);
+                }}
+                aria-label="Close video"
+                className="rounded px-2 py-1 text-base leading-none hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-crane-gold"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     );
   }

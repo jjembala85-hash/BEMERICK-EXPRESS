@@ -4,7 +4,7 @@
 // passes the photo, looked up from the library by its id.
 import type { ReactNode } from "react";
 import { PhotoFrame } from "@/components/photo";
-import { captionText, type Photo } from "@/lib/media";
+import { captionText, creditLine, type Photo } from "@/lib/media";
 import { BODY_PHOTO_NODE, bodyPhotoId } from "@/lib/body-photos";
 
 /** Photo id → photo, from getBodyPhotos(). */
@@ -104,7 +104,7 @@ function renderNode(node: RichNode, key: number, photos: BodyPhotos): ReactNode 
           <PhotoFrame photo={photo} sizes="(min-width: 44rem) 42rem, 100vw" className="rounded-md" />
           <figcaption className="mt-2 font-sans text-sm leading-snug text-slate">
             {photo.caption && <span className="text-ink">{captionText(photo.caption)} </span>}
-            <span>Photo: {photo.credit}</span>
+            <span>{creditLine(photo.credit)}</span>
           </figcaption>
         </figure>
       );

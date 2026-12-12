@@ -347,7 +347,7 @@ export function StoryForm({
                 className={`${inputClass} text-sm`}
               />
               <p className="mt-1 text-xs text-slate">
-                Upload the bulletin to the BX YouTube channel first, then paste its link. The lead photo is the poster readers see before they tap play.
+                Upload the bulletin to the BX YouTube channel first, then paste its link. The lead photo is the poster readers see before they tap play; with no photo chosen, the video’s own picture is used when you save.
               </p>
             </div>
           )}

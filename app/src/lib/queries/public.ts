@@ -19,6 +19,7 @@ import {
   articleCorrection,
   articleTag,
   articleTranslation,
+  auditLog,
   breakingAlert,
   homepageSlot,
   media,
@@ -212,6 +213,29 @@ async function getAuthorCached(slug: string) {
     .where(and(eq(staffProfile.slug, slug), eq(staffProfile.isPublic, true)))
     .limit(1);
   return row ? { ...row, photo: toPhoto(row.photo) } : null;
+}
+
+/**
+ * The section a public story is in now, found by its slug alone. Lets an old
+ * address keep working after an editor moves a story to another section (D-060).
+ */
+export async function findStorySection(slug: string, lang = "en") {
+  const { now, at } = await clock();
+  const row = await findStorySectionCached(at, slug, lang);
+  return row && liveBy([row], now).length ? row.sectionSlug : null;
+}
+
+async function findStorySectionCached(at: number, slug: string, lang: string) {
+  "use cache: remote";
+  cachedPublic();
+  const [row] = await getDb()
+    .select({ sectionSlug: section.slug, publishedAt: article.publishedAt })
+    .from(article)
+    .innerJoin(articleTranslation, eq(articleTranslation.articleId, article.id))
+    .innerJoin(section, eq(section.id, article.primarySectionId))
+    .where(and(eq(articleTranslation.slug, slug), eq(articleTranslation.lang, lang), isPublic(at)))
+    .limit(1);
+  return row ?? null;
 }
 
 /** Latest stories from the same section, without the one being read. */
@@ -419,6 +443,36 @@ async function getTagCached(slug: string) {
     .where(eq(tag.slug, slug))
     .limit(1);
   return row ?? null;
+}
+
+/**
+ * Where a merged tag's topic page went (D-060): follows the "tag.merge" entries in
+ * the audit log (a tag can be merged more than once). Null when it was never merged.
+ */
+export async function findMergedTag(slug: string) {
+  await connection();
+  return findMergedTagCached(slug);
+}
+
+async function findMergedTagCached(slug: string) {
+  "use cache: remote";
+  cachedPublic();
+  const db = getDb();
+  let current = slug;
+  for (let hop = 0; hop < 5; hop++) {
+    const [merge] = await db
+      .select({ intoId: auditLog.entityId, intoSlug: sql<string | null>`${auditLog.details}->>'intoSlug'` })
+      .from(auditLog)
+      .where(and(eq(auditLog.action, "tag.merge"), sql`${auditLog.details}->>'mergedSlug' = ${current}`))
+      .orderBy(desc(auditLog.createdAt))
+      .limit(1);
+    if (!merge?.intoId) return null;
+    const [into] = await db.select({ slug: tag.slug }).from(tag).where(sql`${tag.id}::text = ${merge.intoId}`).limit(1);
+    if (into) return into.slug;
+    if (!merge.intoSlug || merge.intoSlug === current) return null;
+    current = merge.intoSlug;
+  }
+  return null;
 }
 
 /**

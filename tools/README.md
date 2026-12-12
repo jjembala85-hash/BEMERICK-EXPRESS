@@ -41,6 +41,7 @@ feature, bulletin, photo_story, sponsored.
 |---|---|
 | `find-commons-photos.mjs` | Searches Commons and saves candidate photos into `photo-candidates/`. |
 | `add-lead-photos.mjs` | Uploads chosen photos and sets them as the lead photo of stories that have none. |
+| `add-bulletin-pictures.mjs` | Gives video bulletins with no photo the video's own picture, copied into our library (`--dry-run` to preview). |
 | `add-body-photos.mjs` | Uploads chosen photos and places them inside story text. |
 | `make-contact-sheet.mjs` | One image of several library photos side by side, for checking them. |
 | `recrop-photo.mjs` | Re-crops a library photo from its Commons original. |
@@ -57,6 +58,7 @@ Credit format: `Author / Wikimedia Commons, licence (file photo)`. The site show
 | `fix-file-photo-credits.mjs` | Changes "File photo: Author / …" credits to the house format. |
 | `browser-test-body-photos.mjs` | Browser test of the editor's in-story Photo button. |
 | `browser-test-news-leads.mjs` | Browser test of Newsroom → News leads. |
+| `browser-test-video-player.mjs` | Browser test of the video player: small window, Back to video, Close, stops when leaving. |
 | `find-repeated-sources.mjs` | Lists stories whose Sources line names the same outlet twice (read only). |
 | `system-check-2026-12-12-cleanup.mjs` | Record of the 12 Dec clean-up (D-059): cleared the old homepage lead pin, deleted 2 test photos. Already run. |
 

@@ -26,6 +26,7 @@ import { parseBody } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
 import { parseTags, type TagInput } from "@/lib/tags";
 import { parseYouTubeId } from "@/lib/youtube";
+import { importYouTubeStill } from "@/lib/youtube-still";
 import { ensureTags } from "@/lib/queries/tags";
 import {
   GOES_PUBLIC,
@@ -214,6 +215,10 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
       const youtubeInput = String(formData.get("youtube") ?? "").trim();
       youtubeVideoId = youtubeInput ? parseYouTubeId(youtubeInput) : null;
       if (youtubeInput && !youtubeVideoId) return { error: "That YouTube link was not recognised. Copy the link from the video's Share button." };
+      // No photo chosen: use the video's own picture (copied to our library, D-060).
+      if (youtubeVideoId && !leadMediaId && can(staff.role, "media.upload")) {
+        leadMediaId = await importYouTubeStill(youtubeVideoId, staff.id, headline);
+      }
     }
     content = { headline, standfirst, body, sectionId: sectionRow.id, type, leadMediaId, slugInput, tags: parsedTags.tags, youtubeVideoId };
   }

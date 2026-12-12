@@ -159,3 +159,8 @@ export function captionText(caption: string) {
   const text = caption.trim();
   return /[.!?…:;)"”’]$/.test(text) ? text : `${text}.`;
 }
+
+/** The credit line under a picture: "Photo: …", or the credit as it stands for a video still (D-060). */
+export function creditLine(credit: string) {
+  return /^video still:/i.test(credit.trim()) ? credit.trim() : `Photo: ${credit.trim()}`;
+}

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { breadcrumbs, jsonLdText, newsArticle } from "./structured-data";
 
-const base = { path: "/business/fuel", headline: "Fuel prices fall", description: "Short.", section: "Business", sectionPath: "/business", published: new Date("2026-11-17T08:00:00Z"), modified: null, images: ["/share/business/fuel/link"], authors: [{ name: "Jane Namuli", path: "/author/jane-namuli" }, { name: "Desk", path: null }] };
+const base = { path: "/business/fuel", headline: "Fuel prices fall", description: "Short.", section: "Business", sectionPath: "/business", published: new Date("2026-11-17T08:00:00Z"), modified: null, images: ["/share/business/fuel/link"], authors: [{ name: "Jane Namuli", path: "/author/jane-namuli" }, { name: "Sam Okello", path: null }] };
 
 test("NewsArticle has what Google needs", () => {
   const a = newsArticle(base) as Record<string, any>;
@@ -14,6 +14,14 @@ test("NewsArticle has what Google needs", () => {
   assert.ok(a.author[0].url.endsWith("/author/jane-namuli"));
   assert.equal(a.author[1].url, undefined);
   assert.equal(a.video, undefined);
+});
+
+test("a desk byline is the newsroom, not a person", () => {
+  const a = newsArticle({ ...base, authors: [{ name: "BX News Desk", path: null }] }) as Record<string, any>;
+  assert.equal(a.author[0]["@type"], "Organization");
+  assert.equal(a.author[0].name, "BX News Desk");
+  assert.ok(a.author[0].url.startsWith("http"));
+  assert.equal((newsArticle(base) as Record<string, any>).author[1]["@type"], "Person");
 });
 
 test("bulletins carry a VideoObject", () => {

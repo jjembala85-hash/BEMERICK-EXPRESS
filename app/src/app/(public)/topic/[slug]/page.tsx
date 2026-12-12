@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
-import { getLatestStories, getTag, MIN_TOPIC_STORIES } from "@/lib/queries/public";
+import { findMergedTag, getLatestStories, getTag, MIN_TOPIC_STORIES } from "@/lib/queries/public";
 import { StoryList } from "@/components/story-list";
 
 const PAGE_SIZE = 20;
@@ -34,8 +34,14 @@ export default function TopicPage({ params, searchParams }: Props) {
 }
 
 async function Topic({ params, searchParams }: Pick<Props, "params" | "searchParams">) {
-  const topic = await getTag((await params).slug);
-  if (!topic) notFound();
+  const { slug } = await params;
+  const topic = await getTag(slug);
+  if (!topic) {
+    // Merged into another tag: its topic page moves there (D-060).
+    const mergedInto = await findMergedTag(slug);
+    if (mergedInto) permanentRedirect(`/topic/${mergedInto}`);
+    notFound();
+  }
   const pageInput = (await searchParams).page;
   const page = Math.min(500, Math.max(1, Number.parseInt(typeof pageInput === "string" ? pageInput : "1", 10) || 1));
 

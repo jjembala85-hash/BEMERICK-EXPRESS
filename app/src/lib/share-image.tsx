@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { creditLine } from "@/lib/media";
 
 export const SHARE_FORMATS = {
   link: { width: 1200, height: 630, label: "Link preview (1200×630)" },
@@ -130,7 +131,7 @@ export async function renderShareImage(format: ShareFormat, card: ShareCard) {
             </div>
             {photo && card.credit && (
               <div style={{ marginLeft: "auto", color: "rgba(228,236,234,0.8)", fontSize: 18, maxWidth: width * 0.4, textAlign: "right" }}>
-                {`Photo: ${card.credit}`}
+                {creditLine(card.credit)}
               </div>
             )}
           </div>
