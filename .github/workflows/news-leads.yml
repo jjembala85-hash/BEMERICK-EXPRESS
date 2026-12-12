@@ -1,0 +1,44 @@
+# News leads collector (D-058). Every 2 hours: read trusted news feeds, keep
+# only newsworthy events (max 6 stories + 2 videos a run) and list them under
+# Newsroom → News leads. It never publishes; editors decide. Free on GitHub.
+name: News leads
+
+on:
+  schedule:
+    - cron: "10 */2 * * *" # every 2 hours, 10 minutes past
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-leads
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    env:
+      DATABASE_URL: ${{ secrets.NEWS_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Check settings
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "::error::Secret NEWS_DATABASE_URL is missing"; exit 1; fi
+
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Collect news leads
+        run: npx tsx scripts/collect-news.ts

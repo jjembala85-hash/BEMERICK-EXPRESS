@@ -503,3 +503,35 @@ export const sectionPin = pgTable("section_pin", {
     .references(() => user.id),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const leadStatus = pgEnum("lead_status", ["new", "taken", "dismissed"]);
+
+/**
+ * A newsworthy event found in public news feeds by the collector (D-058,
+ * scripts/collect-news.ts). Editors turn it into a draft or dismiss it;
+ * nothing is published automatically. Untouched leads are deleted after 7 days.
+ */
+export const newsLead = pgTable(
+  "news_lead",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    title: text("title").notNull(),
+    /** The lead report's own page; unique, so a run never saves it twice. */
+    url: text("url").notNull(),
+    source: text("source").notNull(),
+    summary: text("summary"),
+    sectionSlug: text("section_slug").notNull(),
+    /** "news" or "video" (a YouTube report, for a bulletin). */
+    kind: text("kind").notNull().default("news"),
+    youtubeVideoId: text("youtube_video_id"),
+    sources: jsonb("sources").$type<{ name: string; url: string }[]>().notNull().default([]),
+    score: integer("score").notNull().default(0),
+    breaking: boolean("breaking").notNull().default(false),
+    status: leadStatus("status").notNull().default("new"),
+    reportedAt: timestamp("reported_at", { withTimezone: true }).notNull(),
+    takenBy: text("taken_by").references(() => user.id, { onDelete: "set null" }),
+    articleId: uuid("article_id").references(() => article.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("news_lead_url_idx").on(t.url), index("news_lead_status_idx").on(t.status, t.createdAt)],
+);

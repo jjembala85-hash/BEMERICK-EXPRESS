@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { count, eq } from "drizzle-orm";
+import { and, count, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { article, readerMessage } from "@/db/schema";
+import { article, newsLead, readerMessage } from "@/db/schema";
 import { requireStaff } from "@/lib/session";
 import { can, roleLabels } from "@/lib/permissions";
 import { publishDueStories } from "@/lib/scheduling";
@@ -31,6 +31,14 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
   const newMessages = can(staff.role, "inbox.read")
     ? ((await getDb().select({ n: count() }).from(readerMessage).where(eq(readerMessage.status, "new")))[0]?.n ?? 0)
     : 0;
+  const newLeads = can(staff.role, "article.create")
+    ? ((
+        await getDb()
+          .select({ n: count() })
+          .from(newsLead)
+          .where(and(eq(newsLead.status, "new"), sql`${newsLead.createdAt} > now() - interval '7 days'`))
+      )[0]?.n ?? 0)
+    : 0;
   const waiting = reviewer
     ? ((await getDb().select({ n: count() }).from(article).where(eq(article.status, "in_review")))[0]?.n ?? 0)
     : 0;
@@ -42,6 +50,7 @@ async function NewsroomShell({ children }: { children: React.ReactNode }) {
       items: [
         { href: "/newsroom", label: "Dashboard", show: true },
         { href: "/newsroom/stories", label: "Stories", show: true },
+        { href: "/newsroom/leads", label: "News leads", show: can(staff.role, "article.create"), badge: newLeads },
         { href: "/newsroom/review", label: "Review", show: reviewer, badge: waiting },
         { href: "/newsroom/media", label: "Photos", show: can(staff.role, "media.upload") },
         { href: "/newsroom/tags", label: "Tags", show: can(staff.role, "tags.manage") },

@@ -44,6 +44,7 @@ const labels: Record<string, string> = {
   "tag.merge": "merged two tags",
   "tag.delete": "deleted a tag",
   "inbox.delete": "deleted a reader message",
+  "lead.take": "started a story from a news lead",
   "staff.invite": "added a staff member",
   "staff.new_link": "made a new sign-in link",
   "staff.set_password": "set their password from an invite link",
@@ -70,7 +71,7 @@ export function describeAction(action: string) {
 }
 
 export const AUDIT_AREAS = {
-  stories: { label: "Stories", prefixes: ["article."] },
+  stories: { label: "Stories", prefixes: ["article.", "lead."] },
   homepage: { label: "Homepage, breaking & live", prefixes: ["homepage.", "breaking.", "live.", "push.", "section."] },
   photos: { label: "Photos", prefixes: ["media."] },
   tags: { label: "Tags", prefixes: ["tag."] },
