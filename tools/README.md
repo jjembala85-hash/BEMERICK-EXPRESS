@@ -44,6 +44,7 @@ feature, bulletin, photo_story, sponsored.
 | `find-commons-photos.mjs` | Searches Commons and saves candidate photos into `photo-candidates/`. |
 | `add-lead-photos.mjs` | Uploads chosen photos and sets them as the lead photo of stories that have none. |
 | `add-bulletin-pictures.mjs` | Gives video bulletins with no photo the video's own picture, copied into our library (`--dry-run` to preview). |
+| `add-phone-sizes.mjs` | Adds 320/640/800/1200 px sizes to every library photo so phones download less (`--dry-run`, `--limit N`). |
 | `add-body-photos.mjs` | Uploads chosen photos and places them inside story text. |
 | `make-contact-sheet.mjs` | One image of several library photos side by side, for checking them. |
 | `recrop-photo.mjs` | Re-crops a library photo from its Commons original. |

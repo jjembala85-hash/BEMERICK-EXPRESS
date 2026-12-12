@@ -101,7 +101,7 @@ function renderNode(node: RichNode, key: number, photos: BodyPhotos): ReactNode 
       if (!photo) return null;
       return (
         <figure key={key} className="my-8">
-          <PhotoFrame photo={photo} sizes="(min-width: 44rem) 42rem, 100vw" className="rounded-md" />
+          <PhotoFrame photo={photo} sizes="(min-width: 44rem) 42rem, calc(100vw - 2rem)" className="rounded-md" />
           <figcaption className="mt-2 font-sans text-sm leading-snug text-slate">
             {photo.caption && <span className="text-ink">{captionText(photo.caption)} </span>}
             <span>{creditLine(photo.credit)}</span>

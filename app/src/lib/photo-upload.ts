@@ -10,7 +10,7 @@ export type PickedPhoto = {
 };
 
 // Keep in step with PHOTO_WIDTHS in src/lib/media.ts.
-const WIDTHS = [480, 960, 1600];
+const WIDTHS = [320, 640, 800, 1200, 1600];
 const MIN_WIDTH = 480;
 
 function toBlob(canvas: HTMLCanvasElement, type: string, quality: number) {

@@ -164,7 +164,7 @@ async function Story({ params }: { params: Props["params"] }) {
         </figure>
       ) : story.photo && (
         <figure className="mt-6">
-          <PhotoFrame photo={story.photo} sizes="(min-width: 44rem) 42rem, 100vw" priority className="rounded-md" />
+          <PhotoFrame photo={story.photo} sizes="(min-width: 44rem) 42rem, calc(100vw - 2rem)" priority className="rounded-md" />
           <figcaption className="mt-2 text-sm leading-snug text-slate">
             {story.photo.caption && <span className="text-ink">{captionText(story.photo.caption)} </span>}
             <span>{creditLine(story.photo.credit)}</span>

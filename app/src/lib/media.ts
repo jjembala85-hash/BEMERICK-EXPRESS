@@ -4,8 +4,8 @@
 import { AwsClient } from "aws4fetch";
 import { siteUrl } from "./site";
 
-/** Widths made in the newsroom browser at upload time. */
-export const PHOTO_WIDTHS = [480, 960, 1600] as const;
+/** Widths made in the newsroom browser at upload time: small steps so phones download what they show (D-060). */
+export const PHOTO_WIDTHS = [320, 640, 800, 1200, 1600] as const;
 export const MAX_PHOTO_BYTES = 1_500_000;
 
 // The bucket's own public address (r2.dev). Not a secret. It is slow and meant
