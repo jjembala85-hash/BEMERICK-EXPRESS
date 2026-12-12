@@ -1,0 +1,198 @@
+[
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "Wi-Fi hotspot operators agree to register with UCC, MPs' committee says",
+    "standfirst": "Parliament's ICT committee says between 30 and 40 per cent of an estimated 4,000 hotspot operators have agreed to formalise, as an amnesty runs to 12 December.",
+    "body": [
+      "Hundreds of small public Wi-Fi hotspot operators have agreed to register with the Uganda Communications Commission (UCC) and pay additional taxes after months of dispute with the regulator, according to a report by Parliament's ICT committee.",
+      "Presenting the report, the committee's deputy chairperson, Iddi Bassajja, said between 30 and 40 per cent of an estimated 4,000 hotspot operators had agreed to formalise their businesses, The Observer reported. Headlines put the number at about 1,500.",
+      "The UCC had identified more than 4,000 unlicensed hotspot operators, while the Kampala City Traders Association (KACITA) estimated the sector could have as many as 40,000. The committee said the true number is unknown and called for a verified national register. A 30-day amnesty extended by the ICT minister runs until 12 December.",
+      "The dispute began when operators petitioned the Speaker on 1 October over arrests and equipment seizures during UCC enforcement operations. On 20 October, Leader of the Opposition Joel Ssenyonyi told Parliament that small vendors were being asked to pay fees comparable to those of major operators such as MTN and Airtel.",
+      "A figure of Shs148 billion in lost tax revenue has been cited in the debate, but the committee said it had not been independently verified and asked the UCC and the Uganda Revenue Authority to explain its basis within 60 days.",
+      "The committee proposed that operators could work as agents of licensed internet service providers or be authorised under a proposed public service provider licence, with fees scaled to their size. It also called for clear rules on seizing and returning equipment, a public register of equipment impounded since 1 October, and a pause in enforcement against operators who are regularising.",
+      "“We want to engage them so that we know all of them and their issues, and we can resolve them one by one,” Bassajja said. The licence and tax rates have not been published."
+    ],
+    "sources": [
+      {"name": "The Observer (URN)", "url": "https://observer.ug/technology/over-1500-public-wi-fi-hotspot-operators-agree-to-pay-extra-taxes/"}
+    ],
+    "tags": ["UCC", "Wi-Fi", "Internet access", "Parliament"],
+    "publishedAt": "2026-12-07T09:00:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "Foreign Affairs ministry launches E-BALOZI digital system for Ugandans abroad",
+    "standfirst": "The platform will handle consular requests such as document certification and evacuation, and is to be extended from five pilot missions to all 39.",
+    "body": [
+      "The Ministry of Foreign Affairs has started moving its diplomatic services online through a new platform, the Integrated Foreign Affairs System (IFAS), also known as E-BALOZI. The ministry describes it as “a new digital platform designed to streamline service delivery, improve coordination and strengthen accountability” across Uganda's missions abroad.",
+      "Foreign Affairs Minister Adonia Ayebare said the platform would give Ugandans access to consular services such as document certification, passport recommendations, emergency evacuation requests, scholarship applications and repatriation assistance, Nile Post reported. It will also handle cases involving Ugandans imprisoned abroad and migrant workers who need government help.",
+      "The system also covers legal services such as the legalisation of documents and treaty ratification, registration of diaspora events, and diplomatic protocol matters including accreditation, diplomatic vehicle registration and tax exemption applications. Postings, transfers and recalls of diplomatic staff will also be managed through it.",
+      "The ministry says the system should reduce the time it takes to get government services, with some applications and responses handled in real time. Former Permanent Secretary Vincent Waiswa Bagiire said it would also give headquarters in Kampala better oversight of missions, as service records and operational information are uploaded for assessment.",
+      "E-BALOZI has been piloted in five of Uganda's diplomatic missions, and the ministry plans to extend it to all 39 missions around the world. Once fully rolled out, the system is meant to let headquarters in Kampala monitor activity across all missions. No timeline for the full rollout or results from the pilot have been published.",
+      "Balozi is the Kiswahili word for ambassador."
+    ],
+    "sources": [
+      {"name": "Nile Post", "url": "https://nilepost.co.ug/news/393210/uganda-digitises-diplomatic-services-to-improve-assistance-to-citizens-abroad"}
+    ],
+    "tags": ["E-government", "Ministry of Foreign Affairs", "Diaspora"],
+    "publishedAt": "2026-12-07T10:00:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "UCC launches campaign to protect online shoppers from lost parcels",
+    "standfirst": "The Safe Hands, Secure Delivery campaign, launched in Gulu, urges consumers to use licensed courier and postal operators.",
+    "body": [
+      "The Uganda Communications Commission (UCC) has launched a national campaign encouraging people who shop online to use licensed courier and postal operators, saying this gives them a way to seek redress if goods are lost or delayed.",
+      "The campaign, called Safe Hands, Secure Delivery, was launched in Gulu City and will be rolled out across the country, Nile Post reported. It aims to make deliveries from e-commerce and postal platforms more secure, protect buyers and sellers from losses and build confidence in delivery services.",
+      "Fred Otunnu, the UCC's director of corporate affairs, said more Ugandans are buying goods online, which increases demand for reliable delivery. He urged consumers to “deal with a licensed operator so that your rights as a user are protected”, and said the initiative was meant to address delays, lost items and disputes between buyers and sellers.",
+      "According to the regulator, the campaign will give customers a channel for compensation claims over lost goods or late deliveries. Otunnu said the commission regulates four areas of communications: post and courier, broadcasting, telecommunications and data.",
+      "Gulu City Mayor Julius Acire Labeja welcomed the move. “This is a good step by government to ensure that people are safe in every business transaction they undertake,” he said. He also urged residents of the Acholi sub-region to use the UCC's regional office in Gulu for help with communication service complaints.",
+      "The UCC did not publish figures on the number of complaints about lost parcels or on how many courier operators are licensed."
+    ],
+    "sources": [
+      {"name": "Nile Post", "url": "https://nilepost.co.ug/news/393207/ucc-moves-to-shield-online-shoppers-from-lost-goods-and-delivery-disputes"}
+    ],
+    "tags": ["UCC", "E-commerce", "Consumer protection", "Gulu"],
+    "publishedAt": "2026-12-07T11:30:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "MOGO and ZTE launch instalment plan for ZTE smartphones in Uganda",
+    "standfirst": "Customers can pay daily, weekly or monthly for the ZTE Blade A37, as a Finance ministry official urges clear disclosure of costs.",
+    "body": [
+      "Asset finance company MOGO Uganda and phone maker ZTE Uganda have launched a partnership that lets customers buy ZTE smartphones and pay for them in instalments.",
+      "The deal was announced at a press conference in Kampala on 4 December, PC Tech Magazine reported. The first handset offered is the ZTE Blade A37, with more models expected later. Customers can choose daily, weekly or monthly repayments. Deposit amounts, repayment periods and interest rates were not disclosed.",
+      "MOGO Uganda's chief executive, Zbigniew Podgorny, said the aim was to reach people who cannot pay for a phone in full. “A customer's financial situation should not be a barrier to accessing technology, as well as the opportunities it unlocks,” he said. He added that customers can complete onboarding and loan applications digitally in under 15 minutes.",
+      "Li Wen Han, ZTE Uganda's chief marketing officer, said better networks need wider smartphone use to deliver benefits. ZTE entered the Ugandan market in 2025.",
+      "Patricia Ahumuza, a senior microfinance officer in the Ministry of Finance, welcomed the partnership but cautioned lenders against prioritising loan volumes over customers' ability to repay. She called for clear disclosure of total costs, consumer protection, ethical debt recovery and data protection, and urged the companies to reach rural areas and more women.",
+      "Figures she cited put MOGO's loan book at about Shs166 billion, with about 244,000 customers and 31 branches, as of September. Women make up about 39 per cent of customers, and non-performing loans account for about 15 per cent of the portfolio.",
+      "The partnership follows a similar smartphone financing arrangement MOGO announced with MTN Uganda in late November."
+    ],
+    "sources": [
+      {"name": "PC Tech Magazine", "url": "https://pctechmag.com/2026/12/mogo-zte-partner-to-expand-smartphone-access-in-uganda/"}
+    ],
+    "tags": ["Smartphones", "MOGO", "ZTE", "Device financing"],
+    "publishedAt": "2026-12-06T09:00:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "OpenAI and Anthropic say AI testing uncovered weaknesses in internet cryptography",
+    "standfirst": "The two companies say the flaws pose no immediate threat to the public but are bringing forward their move to post-quantum encryption to early 2027.",
+    "body": [
+      "Artificial intelligence companies OpenAI and Anthropic say their researchers have separately found weaknesses in some of the mathematical systems used to protect information on the internet, while testing AI models that have not been released.",
+      "In a joint statement on Saturday, 5 December, the companies said the weaknesses had always existed in the underlying mathematics and were uncovered rather than created by the research. They said they had reported the findings to the United States government, that the findings do not affect the post-quantum encryption standards developed by the US National Institute of Standards and Technology (NIST), and that they “do not pose an immediate threat to the public”.",
+      "The companies did not say which encryption systems are affected. They said they had restricted access to the findings, tightened security around their most capable models, would not publish their methods, and were adding safeguards to stop their AI systems being used to develop attacks on widely used cryptography.",
+      "Both firms said they were bringing forward the move of their own systems to post-quantum cryptography from several years away to the first half of 2027, CNBC reported. BleepingComputer reported that the companies confirmed the findings were those referred to in a US National Security Agency advisory earlier in the week, which urged operators of national security systems to speed up their own migration.",
+      "Encryption protects everyday services such as online banking, mobile money, private messaging and passwords, as UBC noted in its coverage. The companies warned that organisations outside the US developing powerful AI could make similar discoveries.",
+      "Concern over AI and encryption has weighed on cryptocurrency markets, with bitcoin falling to its lowest level since January 2024 early on Saturday, according to CNBC."
+    ],
+    "sources": [
+      {"name": "CNBC", "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"},
+      {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/"},
+      {"name": "UBC", "url": "https://ubc.go.ug/2026/12/06/openai-anthropic-discover-weaknesses-in-technology-that-protects-the-internet/"}
+    ],
+    "tags": ["Cybersecurity", "Artificial intelligence", "Encryption"],
+    "publishedAt": "2026-12-06T10:30:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "Kenyan court orders steep cut in fees operators charge to connect rival networks' calls",
+    "standfirst": "The High Court says the Communications Authority must lower the mobile termination rate to KSh0.06 a minute, a ruling expected to hit Safaricom hardest.",
+    "body": [
+      "Kenya's High Court has ordered the Communications Authority of Kenya (CA) to cut the fee mobile operators charge each other to connect calls from rival networks to KSh0.06 a minute, a reduction of more than 80 per cent.",
+      "In a judgment delivered on 3 December, the court declared unconstitutional the regulator's 2023 decision that set the mobile and fixed termination rates at KSh0.41 a minute for the period from March 2024 to February 2026, Techweez reported. The new rate was ordered to take effect immediately.",
+      "The petition was filed by Okiya Omtatah Okoiti. The court found that the CA had not justified departing so far from the KSh0.06 figure recommended in a 2022 network cost study, which had been paid for with public money, and described the decision as “unreasonable, arbitrary and capricious”. It also found the public consultation inadequate, noting that only four entities commented on the draft.",
+      "Termination rates matter most for the largest network. Bloomberg described the ruling as a setback for Safaricom, Kenya's dominant operator, which earns termination fees when callers on smaller networks such as Airtel Kenya reach its subscribers. Rivals stand to pay less.",
+      "Safaricom has previously challenged CA rate cuts, and an earlier dispute before the Communications and Multimedia Appeals Tribunal led to an interim rate. It was not immediately clear whether the regulator or the operators would appeal or seek a stay of the latest order, or how the ruling would fit with a separate CA plan to reduce the rate gradually from KSh0.37 to KSh0.30 by February 2030."
+    ],
+    "sources": [
+      {"name": "Techweez", "url": "https://techweez.com/2026/12/04/high-court-orders-communications-authority-to-cut-call-termination-rates-to-kes-0-06/"},
+      {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-03/kenya-court-orders-85-call-fee-cut-in-win-for-safaricom-rivals"}
+    ],
+    "tags": ["Kenya", "Safaricom", "Telecoms", "Regulation"],
+    "publishedAt": "2026-12-06T12:00:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "Kenyan MPs approve Lydia Sitienei as the country's second Data Commissioner",
+    "standfirst": "The Communications Authority's legal director will head the data protection office, succeeding Immaculate Kassait.",
+    "body": [
+      "Kenya's National Assembly has approved Lydia Chelagat Sitienei as the country's new Data Commissioner, clearing the way for her to head the Office of the Data Protection Commissioner (ODPC).",
+      "MPs adopted the report of the Departmental Committee on Communication, Information and Innovation, which vetted her on 25 November, TechTrendsKE and Capital FM reported. President William Ruto nominated her on 9 November on the recommendation of the Public Service Commission, which received 152 applications and interviewed 13 shortlisted candidates.",
+      "Sitienei will be Kenya's second Data Commissioner. She succeeds Immaculate Kassait, who set up the office in 2020 and served a single six-year term that ended in November. The post carries one non-renewable six-year term.",
+      "Sitienei is currently Director of Legal Services and Corporate Secretary at the Communications Authority of Kenya. She has previously held senior legal roles at the Kenya Electricity Transmission Company (KETRACO) and CPF Financial Services, and has more than 15 years of experience in law, governance and regulation.",
+      "During vetting, she told MPs she would tighten enforcement of data protection laws, improve investigations into privacy violations and take public education on data rights to the grassroots.",
+      "The ODPC enforces Kenya's Data Protection Act of 2019. It registers organisations that collect and process personal data, investigates complaints and can penalise violators. Its work has drawn growing attention as government services move to platforms such as eCitizen and organisations adopt AI tools that process large amounts of personal information.",
+      "In Uganda, data protection is overseen by the Personal Data Protection Office under NITA-U."
+    ],
+    "sources": [
+      {"name": "TechTrendsKE", "url": "https://techtrendske.co.ke/2026/12/03/mps-approve-lydia-chelagat-sitienei-as-kenyas-data-commissioner/"},
+      {"name": "Capital FM", "url": "https://capitalfm.africa/parliament-approves-lydia-sitieineis-appointment-as-data-commissioner/"}
+    ],
+    "tags": ["Kenya", "Data protection", "Privacy"],
+    "publishedAt": "2026-12-06T13:30:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "Karis Medical launches WhatsApp service for doctor consultations",
+    "standfirst": "Karis TeleMed offers voice and video consultations, therapy and prescription delivery through WhatsApp, without a separate app.",
+    "body": [
+      "Kampala health provider Karis Medical has launched Karis TeleMed, a telemedicine service that lets patients consult its clinicians through WhatsApp.",
+      "The service was unveiled on Friday, 4 December, at the company's Naalya facility, with the US Embassy's chargé d'affaires, Mikael Cleverley, officiating, SoftPower News reported.",
+      "It offers voice and video consultations, a dedicated mental health therapy service, delivery of prescriptions, laboratory sample collection and home vaccinations. Services run from 8am to 10pm, and patients can pay by mobile money or bank card. Prices were not announced.",
+      "Each conversation begins with screening questions meant to identify emergencies and direct those patients to in-person care. The company says clinical records are kept on its partner platform, Streamline, and that all patient data is stored within Uganda.",
+      "Chief executive Andy Kristian Agaba said the service uses a platform already familiar to millions of Ugandans. “Access to quality healthcare should not be limited by geography,” he said. Chief medical officer Dr Daniel Lukwiya said mental health was central to the launch, saying anyone needing to talk could now reach a clinician privately from their phone.",
+      "Representatives of insurer Sanlam Allianz and Bank of Africa Uganda said the service could reduce barriers of distance, cost and stigma, and benefit employees and their families.",
+      "Karis Medical, which is backed by the US-based Hiinga, runs two 24-hour clinics in Naalya and Kyanja. It has invested in Sebbi Hospital, a 100-bed facility, is developing a nursing college under a planned Karis University, and says it is building a 125-bed hospital in Kasangati and that TeleMed is meant to complement, not replace, its physical facilities."
+    ],
+    "sources": [
+      {"name": "SoftPower News", "url": "https://softpower.ug/karis-medical-launches-karis-telemed-a-whatsapp-service-for-doctor-consultations/"}
+    ],
+    "tags": ["Telemedicine", "Digital health", "WhatsApp"],
+    "publishedAt": "2026-12-06T15:00:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "Safaricom and Gopay roll out cashless fares and tracking for Kenya's matatus",
+    "standfirst": "The system combines M-Pesa fare payments with apps and tracking devices that let owners monitor revenue, crew and fuel use.",
+    "body": [
+      "Kenyan telecoms company Safaricom and fintech firm Gopay have launched a system to digitise fare collection and fleet management in Kenya's matatu minibus sector.",
+      "Under the arrangement, presented by Safaricom last week, passengers pay fares directly to the vehicle's M-Pesa Till number, and conductors receive instant confirmation, Newsline reported. Fares collected can then be divided among the Sacco, the crew and the vehicle owner.",
+      "Owners get an application to track revenue and expenses for each vehicle, while drivers and conductors use a separate app to confirm payments. Tracking devices installed in participating buses let owners follow trips, assigned crew and fuel consumption. Operators can also pay fuel stations and other merchants directly from their Till accounts.",
+      "Gopay co-founder Simon Ng'ang'a said the technology was meant to tackle revenue leakage and help owners monitor their investments without relying on daily reports from crews. He described a case in which a passenger showed a doctored M-Pesa message for a Sh130 fare when only Sh1 had been received. “What you're giving the matatu owners is visibility,” he said. He gave the example of an owner who expects Sh20,000 in daily collections but is told by the driver that only Sh3,000 came in. “A bus owner is able to know my bus left with 20 litres, it has come back with 5 litres,” he said of the fuel tracking, which was introduced with the involvement of the Department of ICT.",
+      "The companies say passengers will benefit from faster payments and fewer disputes over change, crews from carrying less cash and having digital records of income, and Saccos from automated collection of dues."
+    ],
+    "sources": [
+      {"name": "Newsline", "url": "https://www.newsline.co.ke/safaricom-gopay-launch-matatu-revenue-and-fuel-tracking-technology/"}
+    ],
+    "tags": ["Kenya", "Safaricom", "M-Pesa", "Public transport"],
+    "publishedAt": "2026-12-07T08:00:00+03:00"
+  },
+  {
+    "section": "technology",
+    "type": "news",
+    "headline": "PaxTel launches non-expiring data and voice bundles from Shs1,000",
+    "standfirst": "The small Ugandan operator says its Forever Bundles let customers keep unused data and airtime instead of losing them at expiry.",
+    "body": [
+      "PaxTel Telecom, a small Ugandan mobile operator, has launched voice, data and combined bundles that do not expire, aimed at households, faith-based groups and farming communities.",
+      "The company, which operates under a Hamilton Telecom licence, announced the packages at a launch in Kampala, Techjaja reported. Its Forever Bundles start at Shs1,000 and allow users to buy once and use the allocation at their own pace.",
+      "According to the company's official price list, which Techjaja said it had not independently verified, 200MB costs Shs1,000, 1.5GB costs Shs5,000, 3.5GB costs Shs10,000, 7.5GB costs Shs21,000, 10GB costs Shs30,000 and 22GB costs Shs65,000. Standard daily, weekly and monthly bundles start at Shs300 for data, Shs500 for voice and Shs1,500 for combined voice and data.",
+      "Chief executive Otaremwa Otuhumurize said the pricing reflected the financial realities of rural and urban households. “Our ambition is to make connectivity more accessible and affordable by listening to the needs of the communities we serve,” she said.",
+      "PaxTel says its network covers Kampala, Entebbe, Gulu, Jinja, Mbale and Mbarara, and that it plans to expand into farming and faith communities. Subscribers buy bundles by dialling *100#, and purchases can be made through PaxSente, the company's mobile money service. SIM cards are sold and registered at outlets in Wandegeya and Masaka and through authorised distributors.",
+      "Techjaja noted that the larger operators' network reach and mobile money services remain strong draws for customers, making PaxTel more likely to be used as a second SIM, particularly by cost-conscious users in Kampala, Mbarara and Gulu."
+    ],
+    "sources": [
+      {"name": "Techjaja", "url": "https://techjaja.com/paxtel-telecom-rolls-out-budget-friendly-voice-combo-and-non-expiring-data-bundles/"}
+    ],
+    "tags": ["Telecoms", "Mobile data", "PaxTel"],
+    "publishedAt": "2026-12-06T16:30:00+03:00"
+  }
+]

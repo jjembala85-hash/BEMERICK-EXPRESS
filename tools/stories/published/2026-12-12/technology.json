@@ -1,0 +1,179 @@
+[
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Airtel Africa and Cisco partner to offer Internet of Things connectivity across 14 markets",
+  "standfirst": "The service, built on Cisco's IoT Control Center, starts in five countries and lets firms run connected devices across Airtel's footprint without separate local set-ups.",
+  "body": [
+   "Airtel Africa has partnered with technology company Cisco to expand access to business-grade Internet of Things (IoT) connectivity across the continent, Nile Post reported.",
+   "The arrangement uses Cisco Mobility Services through Cisco's IoT Control Center platform. It is designed to let equipment manufacturers and companies connect and manage large numbers of devices across Airtel Africa's markets without setting up separate connectivity operations in each country.",
+   "The platform gives users real-time control over their devices, allowing them to activate devices, monitor performance, fix problems and automate operations using set rules. Expected uses include connected vehicles that receive updates over the air, real-time tracking of cross-border transport fleets, and smart home appliances that diagnose faults and manage energy use.",
+   "Oliver Fortuin, chief executive of Airtel Business Africa, said the partnership means “businesses of every size, from global manufacturers to local innovators, can bring their connected products to our markets”. Masum Mir, a senior vice president at Cisco, said: “The power of IoT lies in what connectivity makes possible.”",
+   "The rollout begins in five markets and will be extended across Airtel Africa's 14-country footprint, which includes Uganda."
+  ],
+  "sources": [{"name": "Nile Post", "url": "https://nilepost.co.ug/business/394452/airtelcisco-partner-to-expand-iot-connectivity-across-africa"}],
+  "tags": ["Airtel Africa", "Cisco", "Internet of Things", "Connectivity"],
+  "publishedAt": "2026-12-12T09:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "UCC sets 12 December as final deadline for Wi-Fi hotspot operators, warns of disconnection",
+  "standfirst": "Executive Director Nyombi Thembo says there will be no more extensions, and telecoms must cut off capacity to unlicensed commercial resellers.",
+  "body": [
+   "The Uganda Communications Commission (UCC) has set Saturday, 12 December 2026 as the final deadline for commercial Wi-Fi hotspot operators to regularise their businesses, after which non-compliant operators will have their internet connections suspended, ChimpReports reported.",
+   "Speaking to licensed telecom companies and internet service providers in Kampala on Friday, UCC Executive Director Nyombi Thembo said a 30-day amnesty had run out. “After 12th December 2026, there will be no further extensions or notices,” he said. He warned that providers that keep supplying capacity to unlicensed resellers would face sanctions under the Uganda Communications Act, 2013.",
+   "The directive targets businesses that resell internet to the public, some for as little as Shs1,000 for 24 hours, not private Wi-Fi at homes or offices. The Kampala City Traders Association has identified more than 4,000 unlicensed internet distributors across the country. It follows Parliament's adoption on 9 December of a report by its ICT committee setting out a framework for regulating hotspot operators.",
+   "Operators must either obtain a licence or sign agency agreements with licensed telecoms or internet providers. Agents must register as businesses, get Tax Identification Numbers, use UCC-approved equipment and branding, and be listed in the licensed operator's register. Licensed providers must offer wholesale packages for hotspot agents, guarantee each user at least 5 Mbps at peak times and identify every subscriber.",
+   "Licensed operators are to submit their registers of authorised agents to UCC by Monday, 14 December, and compliance checks begin on Wednesday, 16 December. ChimpReports noted that it is not yet clear whether the extra compliance costs will push up the low prices customers now pay."
+  ],
+  "sources": [{"name": "ChimpReports", "url": "https://chimpreports.com/the-directive-targets-unlicensed-commercial-internet-distributors-rather-than-private-home-or-office-wi-fi-networks/"}],
+  "tags": ["UCC", "Wi-Fi hotspots", "Nyombi Thembo", "Internet"],
+  "publishedAt": "2026-12-11T17:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "MTN MoMo customers can now pay merchants in Kenya, Tanzania, Rwanda and China",
+  "standfirst": "The cross-border service links MTN Mobile Money Uganda with M-Pesa, MTN Rwanda and Alipay, and lets Ugandan merchants receive payments from neighbouring countries.",
+  "body": [
+   "MTN Mobile Money Uganda has launched cross-border merchant payments that allow its customers to pay participating merchants in Kenya, Tanzania, Rwanda and China directly from their MoMo wallets, ChimpReports reported.",
+   "For East Africa, MTN MoMo Uganda has partnered with Safaricom's M-Pesa in Kenya, M-Pesa Tanzania and MTN Rwanda, with the payments company TerraPay providing the cross-border link. For China, the service runs through a partnership with Alipay. Ugandan merchants can also receive payments from mobile money customers in Kenya, Tanzania and Rwanda.",
+   "Customers can use the service through the MTN MoMo app or by dialling *165*19#. The launch took place in Kampala.",
+   "“We recognise that our customers are not only transacting within Uganda,” said Phrase Lubega, Managing Director of MTN Mobile Money Uganda. Andrew Kabeke Mutha, chief executive of Safaricom Money Transfer, said connecting the two networks “makes it easier for customers to pay merchants across our markets”.",
+   "China is a major source of goods for Ugandan traders, who travel there to buy electronics, clothing and machinery. The companies presented the service as a safer alternative to carrying cash, and as a help to travellers ahead of the 2027 Africa Cup of Nations, which Uganda co-hosts with Kenya and Tanzania."
+  ],
+  "sources": [
+   {"name": "ChimpReports", "url": "https://chimpreports.com/mtn-momo-launches-cross-border-merchant-payments-across-east-africa-and-china/"},
+   {"name": "Techjaja", "url": "https://techjaja.com/you-can-now-pay-merchants-in-china-and-kenya-straight-from-your-mtn-momo-wallet/"}
+  ],
+  "tags": ["MTN MoMo", "Mobile money", "M-Pesa", "Alipay", "Payments"],
+  "publishedAt": "2026-12-08T14:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Lands ministry moves land registry to blockchain and AI to fight fraud and double titles",
+  "standfirst": "State Minister Harriet Ntabazi told Parliament that US$36 million has been secured, while MPs warned that technology cannot fix bad records on its own.",
+  "body": [
+   "The government is adopting blockchain and artificial intelligence at the Ministry of Lands, Housing and Urban Development to stop fraudulent land deals and build a tamper-proof national land register, State Minister for Lands Harriet Ntabazi told Parliament, according to Kampala Post.",
+   "In a ministerial statement on Thursday, 10 December, Ntabazi said the ministry is working with a firm called Alpha X L.L.C-FZ on a digital registry, and that migration of land transactions to a blockchain-based National Land Information System supported by AI has already started. She said the system “is expected to improve the efficiency, transparency, accuracy, security, and accessibility of land administration”.",
+   "The ministry has secured US$36 million for consultancy and deployment, Kampala Post reported. The Finance ministry has appraised the wider project, including a primary data centre, cleaning of existing registry records and national surveying and mapping, at Shs212 billion. Ntabazi said other government agencies would also use the infrastructure, and talks are ongoing with the ICT ministry and NITA-U.",
+   "MPs questioned whether digital tools alone can fix double titles, missing files and corrupted old data. Mubende Municipality MP Sumayah Nabawanuka said the system “cannot independently correct fraudulent or inaccurate information” and called for records to be verified and cleaned first. Bushenyi-Ishaka Municipality MP Iddi Bassajja warned that cybersecurity was lagging behind digitisation, and Mawokota North MP Amelia Kyambadde called for wider electricity and broadband coverage so rural people can use the services.",
+   "ICT Minister Justine Kasule Lumumba said her ministry is working with security agencies and the Finance ministry on a national policy, strategy and law on AI and emerging technologies."
+  ],
+  "sources": [{"name": "Kampala Post", "url": "https://kampalapost.com/news/2026/12/11/uganda-turns-to-blockchain-and-ai-to-fight-land-fraud-double-titling"}],
+  "tags": ["Blockchain", "Artificial intelligence", "Land registry", "Harriet Ntabazi"],
+  "publishedAt": "2026-12-11T10:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Judiciary's electronic case system ECCMIS wins continental innovation award in Lesotho",
+  "standfirst": "The system for e-filing and tracking court cases took the African Association of Public Administration and Management's innovation management award.",
+  "body": [
+   "Uganda's Electronic Court Case Management Information System (ECCMIS) has won the Continental Innovation Management Award from the African Association of Public Administration and Management (AAPAM), Nile Post reported.",
+   "The award was presented at AAPAM's 45th Round Table Conference in Maseru, Lesotho. ECCMIS digitises court work including electronic filing, case registration, scheduling and tracking, with the aim of cutting reliance on paper and speeding up judicial processes.",
+   "Dr Pius Bigirimana, the former Judiciary Permanent Secretary who led the project, submitted it after AAPAM invited public institutions to present innovations. According to Nile Post, he said some judicial officers and advocates doubted the project when he signed the contract, and attributed part of the resistance to people comfortable with manual processes, which he said made room for corruption and manipulation.",
+   "Bigirimana credited former Chief Justice Bart Katureebe, current Chief Justice Flavian Zeija, who has pushed the paperless court agenda, several justices, and technical staff David Kikabi and Joseph Ssinabulya. He said Ssinabulya's presentation in Maseru helped convince the evaluators.",
+   "Bigirimana, who recently retired after 18 years as a Permanent Secretary, was also invited to moderate a high-level ministerial session at the conference."
+  ],
+  "sources": [{"name": "Nile Post", "url": "https://nilepost.co.ug/news/394507/eccmis-wins-gold-at-african-public-administration-awards-as-bigirimana-credits-judiciary-team"}],
+  "tags": ["ECCMIS", "Judiciary", "Pius Bigirimana", "AAPAM", "E-government"],
+  "publishedAt": "2026-12-12T14:30:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Ransomware gang Everest claims theft of 244GB of Kenya Airways data",
+  "standfirst": "The group listed the airline on its leak site with a countdown to release the files; the claim has not been verified and the airline has not commented.",
+  "body": [
+   "The Everest ransomware group has listed Kenya Airways as a victim on its leak site, claiming to have taken 244.33GB of the airline's internal data, Techweez reported.",
+   "According to tracking site Ransomware.live, the airline was added to the site on 10 December 2026 with a countdown timer suggesting the data could be released around 13 December. The group has not said how it got in, whether systems were encrypted or how much money it wants. Kenya Airways had not commented publicly, and the data had not been independently verified.",
+   "Everest claims the haul contains more than 116,000 files covering regulatory oversight, flight operations and safety audits, engineering repairs, cargo, ground handling contracts, IT projects and confidential medical records. It says one set of medical records from 2013 and 2014 covers 8,084 people. Several documents are reportedly dated 2026, suggesting a recent intrusion.",
+   "Under Kenya's Data Protection Act, an organisation has 72 hours from becoming aware of a qualifying breach to notify the Office of the Data Protection Commissioner. Kenya Airways was previously listed by another ransomware group, RansomEXX, in December 2023; it refused to pay at the time and said its booking system and flight operations were not affected. Techweez said nothing links the two incidents.",
+   "Everest has been active since at least 2020 and has moved from encrypting systems towards stealing data and selling access. Passengers and staff have been advised to be wary of unexpected emails, calls or texts about bookings, jobs or medical matters."
+  ],
+  "sources": [{"name": "Techweez", "url": "https://techweez.com/2026/12/11/kenya-airways-everest-ransomware-data-claim/"}],
+  "tags": ["Kenya Airways", "Ransomware", "Cybersecurity", "Data protection"],
+  "publishedAt": "2026-12-11T12:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Meta loses EU court challenge to ban on tracking-based advertising on Facebook and Instagram",
+  "standfirst": "The EU General Court upheld a regulator's order that Meta cannot rely on contract terms or 'legitimate interests' to track users for ads.",
+  "body": [
+   "The European Union's General Court on Wednesday, 9 December, rejected in full Meta's challenge to an order banning it from using behavioural tracking for advertising on Facebook and Instagram without a valid legal basis, Techweez reported.",
+   "The court upheld an urgent binding decision issued in 2023 by the European Data Protection Board, which barred Meta across the European Economic Area from relying on contract terms or “legitimate interests” as grounds for tracking users to target ads. The court found that personalised advertising is not essential to running a social network, and that users could not reasonably expect tracking on that scale without being asked.",
+   "The judges also ruled that the board was entitled to issue a final measure covering the whole region, and that location and ad-interaction data count as behavioural advertising.",
+   "Meta says its current European model is based on user consent, alongside paid subscription options, and is considering an appeal to the Court of Justice of the EU, which can rule only on points of law.",
+   "The dispute dates back to 2023, when Ireland's Data Protection Commission fined Meta €210 million over Facebook and €180 million over Instagram. Techweez noted that the ruling does not make Google's advertising business unlawful, but said advertisers and publishers across Europe will face closer scrutiny of how they obtain consent for targeted ads."
+  ],
+  "sources": [{"name": "Techweez", "url": "https://techweez.com/2026/12/09/meta-loses-eu-court-targeted-ads-google/"}],
+  "tags": ["Meta", "European Union", "Advertising", "Data protection"],
+  "publishedAt": "2026-12-09T20:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Apple App Store restored after five-hour outage, as Cloudflare reports separate glitches",
+  "standfirst": "Apple Music, Apple TV, iTunes and Podcasts were also listed as down early on 9 December; neither company has pointed to a cyberattack.",
+  "body": [
+   "Apple's App Store was down for about five hours early on Wednesday, 9 December, before service was restored, Techweez reported, citing Apple's system status page.",
+   "The page listed the App Store as down from 12.37am UTC (3.37am East African Time) and marked the problem resolved at 5.55am UTC (8.55am EAT). Apple Music, Apple TV, the iTunes Store and Podcasts were also listed as affected. Users reported trouble downloading apps, reaching digital purchases and streaming content. Apple has not disclosed the cause.",
+   "Downdetector recorded more than 2,000 user reports at the peak, according to CNBC-TV18. Techweez noted that this counts complaints, not the number of people affected.",
+   "Around the same time, internet infrastructure company Cloudflare logged several smaller, separate incidents, including a six-hour configuration problem that ended at 12.07am UTC and a 21-minute error spike at its Paris data centre. Cloudflare said it was not aware of a widespread incident, and Techweez said nothing so far shows one problem caused the other.",
+   "Claims of a cyberattack circulated online, but neither Apple nor Cloudflare has pointed to malicious activity. Cloudflare shares fell more than 4 per cent in overnight trading as rumours spread, according to Yahoo Finance. The incident came weeks after a wider Apple outage on 17 November, which the company blamed on an internal update."
+  ],
+  "sources": [{"name": "Techweez", "url": "https://techweez.com/2026/12/09/apple-app-store-outage-december-9-cloudflare/"}],
+  "tags": ["Apple", "Cloudflare", "Outage", "App Store"],
+  "publishedAt": "2026-12-09T15:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Safaricom to retire MySafaricom app, moving users to My OneApp by 31 January",
+  "standfirst": "The Kenyan telecom is merging its customer services into one app, but has not said whether the switch will be automatic.",
+  "body": [
+   "Safaricom will complete the migration of MySafaricom app users to its newer My OneApp platform by 31 January 2027, Techweez reported, as the Kenyan operator brings its app-based services together in a single application.",
+   "My OneApp will become the main platform for customers who now use MySafaricom, with the January date marking the end of the transition period.",
+   "Safaricom has not said whether users will be moved automatically or will need to download My OneApp themselves, nor what will happen to the old app after the deadline.",
+   "The company has also said a lighter version, My OneApp Lite, is “coming soon”, but has given no launch date or details of its features or target users, according to Techweez."
+  ],
+  "sources": [{"name": "Techweez", "url": "https://techweez.com/2026/12/08/safaricom-mysafaricom-my-oneapp-migration/"}],
+  "tags": ["Safaricom", "Kenya", "Mobile apps"],
+  "publishedAt": "2026-12-08T12:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "Next Media records more than 300 cases of content piracy this year, says fakes report its channels",
+  "standfirst": "The company behind NBS Television says some pirates re-upload its programmes under its name on YouTube and then report its official channels for copyright infringement.",
+  "body": [
+   "Next Media Services, owner of NBS Television, Sanyuka TV, Salam TV, NBS Sports, Capital FM and Next Radio, says it has recorded more than 300 cases of unauthorised use of its TV and digital content between January and December 2026, Nile Post reported.",
+   "Isaac Ssekabira, a member of the company's legal team, said Next Media has documented piracy since 2022 and usually sends takedown notices or contacts suspected offenders by phone or email before taking legal action. “Since 2022, we have been a bit lenient with pirates because we have processes that we go through before we arrest a person,” he said.",
+   "Ssekabira said some people copy programmes such as Frontline, upload them to their own YouTube channels under the NBS name, and then report Next Media's official channels for copyright infringement. “They go ahead to report our official channels, saying that actually we are the pirates,” he said. He added that the reporting systems of YouTube and the Uganda Communications Commission make it hard for genuine content owners to protect their work.",
+   "Only one person has so far been arrested. Joshua Tushabe, 22, appeared before the Makindye Magistrate's Court and denied charges of forging the Next Media logo to impersonate the company and of using NBS images, audio and trademarks for financial gain. He was remanded to Luzira Prison and is due back in court on 16 December after prosecutors asked for more time to gather evidence."
+  ],
+  "sources": [{"name": "Nile Post", "url": "https://nilepost.co.ug/news/394274/next-media-steps-up-fight-against-content-piracy-after-recording-more-than-300-cases"}],
+  "tags": ["Next Media", "NBS Television", "Piracy", "YouTube", "Copyright"],
+  "publishedAt": "2026-12-10T15:00:00+03:00"
+ },
+ {
+  "section": "technology",
+  "type": "news",
+  "headline": "ChatGPT spots signs of a mini-stroke during user's chat about computer problems",
+  "standfirst": "Doctors at a Jerusalem hospital say it appears to be the first recorded case of the chatbot flagging a medical emergency in an unrelated conversation.",
+  "body": [
+   "A 60-year-old man in Israel who was asking OpenAI's ChatGPT for help with computer problems was told by the chatbot to call emergency services after it noticed his messages had become jumbled, according to a BBC report republished by Nile Post.",
+   "The man, identified only as “A.”, went to Shaare Zedek Medical Center in Jerusalem, where doctors confirmed he had suffered a transient ischemic attack, or mini-stroke. He was admitted for several days.",
+   "The hospital shared the chatbot's message on social media. It read in part: “I'm concerned that what you're saying isn't coherent. Call Magen David Adom right now,” referring to Israel's emergency medical service, and added that he might be experiencing a neurological episode.",
+   "Dr Alona Poplavsky, a senior stroke specialist, said such attacks are relatively common and that the chatbot's advice “is something that surprised all of us”. Dr Roni Eichel of the hospital's neurology department said it appeared to be the first recorded case of ChatGPT identifying a medical problem in an unrelated conversation, and called it “further proof that AI can certainly help in specific medical cases”.",
+   "Eichel added that it was “critical to acknowledge there is no replacement for professional human medical intervention”. The patient said he felt “very lucky” to have followed the advice."
+  ],
+  "sources": [{"name": "Nile Post (BBC)", "url": "https://nilepost.co.ug/news/394227/chatgpt-spots-man-is-having-stroke-in-chat-about-tech-support"}],
+  "tags": ["ChatGPT", "OpenAI", "Artificial intelligence", "Israel"],
+  "publishedAt": "2026-12-10T11:00:00+03:00"
+ }
+]
