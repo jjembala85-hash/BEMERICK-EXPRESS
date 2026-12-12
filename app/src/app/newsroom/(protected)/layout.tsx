@@ -26,22 +26,25 @@ export default function NewsroomLayout({ children }: { children: React.ReactNode
 async function NewsroomShell({ children }: { children: React.ReactNode }) {
   const staff = await requireStaff();
   const reviewer = can(staff.role, "article.review");
-  // Tidy scheduled stories whose time has passed (readers already see them).
-  await publishDueStories();
-  const newMessages = can(staff.role, "inbox.read")
-    ? ((await getDb().select({ n: count() }).from(readerMessage).where(eq(readerMessage.status, "new")))[0]?.n ?? 0)
-    : 0;
-  const newLeads = can(staff.role, "article.create")
-    ? ((
-        await getDb()
+  const db = getDb();
+  const none = Promise.resolve([{ n: 0 }]);
+  // Tidy scheduled stories whose time has passed (readers already see them),
+  // and count the menu badges, all at once.
+  const [, messageRows, leadRows, waitingRows] = await Promise.all([
+    publishDueStories(),
+    can(staff.role, "inbox.read") ? db.select({ n: count() }).from(readerMessage).where(eq(readerMessage.status, "new")) : none,
+    can(staff.role, "article.create")
+      ? db
           .select({ n: count() })
           .from(newsLead)
           .where(and(eq(newsLead.status, "new"), sql`${newsLead.createdAt} > now() - interval '7 days'`))
-      )[0]?.n ?? 0)
-    : 0;
-  const waiting = reviewer
-    ? ((await getDb().select({ n: count() }).from(article).where(eq(article.status, "in_review")))[0]?.n ?? 0)
-    : 0;
+      : none,
+    reviewer ? db.select({ n: count() }).from(article).where(eq(article.status, "in_review")) : none,
+  ]);
+  const newMessages = messageRows[0]?.n ?? 0;
+  const newLeads = leadRows[0]?.n ?? 0;
+  // A story due now is counted under its new status on the next page, as before.
+  const waiting = waitingRows[0]?.n ?? 0;
 
   // Grouped like the UX pack (D-051); each person sees only the links their role allows.
   const groups: NavGroup[] = [

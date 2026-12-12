@@ -7,7 +7,7 @@ import { requireStaff } from "@/lib/session";
 import { can } from "@/lib/permissions";
 import { formatEAT } from "@/lib/dates";
 import { getSection } from "@/lib/sections";
-import { dismissLead, takeLead } from "./actions";
+import { dismissLead } from "./actions";
 
 export const metadata: Metadata = { title: "News leads" };
 
@@ -48,7 +48,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
       <p className="mt-1 max-w-3xl text-slate">
         Every 2 hours the news bot reads trusted Ugandan and international outlets and lists only the newsworthy events here (at most 6
         stories and 2 videos a run). It never publishes. Check the facts with the sources, write the story in your own words and send it
-        through review as usual. Leads nobody takes are cleared after 7 days.
+        through review as usual. A lead moves to “Being written” once its draft is saved. Leads nobody takes are cleared after 7 days.
       </p>
 
       <nav aria-label="Lead lists" className="mt-6 flex flex-wrap gap-2 border-b border-mist pb-3">
@@ -107,12 +107,12 @@ export default async function LeadsPage({ searchParams }: PageProps<"/newsroom/l
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {view === "new" && (
                   <>
-                    <form action={takeLead}>
-                      <input type="hidden" name="leadId" value={l.id} />
-                      <button className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-deep">
-                        {l.kind === "video" ? "Make a bulletin" : "Write it"}
-                      </button>
-                    </form>
+                    <Link
+                      href={`/newsroom/stories/new?lead=${l.id}`}
+                      className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-deep"
+                    >
+                      {l.kind === "video" ? "Make a bulletin" : "Write it"}
+                    </Link>
                     {editor && (
                       <form action={dismissLead}>
                         <input type="hidden" name="leadId" value={l.id} />

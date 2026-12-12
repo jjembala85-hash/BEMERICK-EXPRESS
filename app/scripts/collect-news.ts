@@ -30,6 +30,7 @@ async function main() {
   const items = results.flatMap(({ feed, xml }) => (xml ? parseFeed(xml, feed) : []));
   const failed = results.filter((r) => !r.xml).map((r) => r.feed.name);
   console.log(`Read ${items.length} reports from ${results.length - failed.length}/${results.length} feeds${failed.length ? ` (no answer: ${failed.join(", ")})` : ""}`);
+  if (failed.length === results.length) throw new Error("no feed answered (network problem?)");
 
   const now = new Date();
   let known: Set<string>[] = [];
@@ -84,8 +85,8 @@ async function loadDb() {
         )
         .onConflictDoNothing({ target: newsLead.url })
         .returning({ id: newsLead.id });
-      // Leads nobody acted on for 7 days are cleared away.
-      await db.execute(sql`delete from news_lead where status = 'new' and created_at < now() - interval '7 days'`);
+      // Leads nobody acted on are cleared after 7 days, handled ones after 30.
+      await db.execute(sql`delete from news_lead where (status = 'new' and created_at < now() - interval '7 days') or created_at < now() - interval '30 days'`);
       return rows.length;
     },
   };

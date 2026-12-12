@@ -5,7 +5,7 @@ import { after } from "next/server";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { ad } from "@/db/schema";
-import { isAdId, isBot, recordAdEvent } from "@/lib/ad-stats";
+import { fromOurPage, isAdId, isBot, recordAdEvent } from "@/lib/ad-stats";
 import { siteUrl } from "@/lib/site";
 
 const noStore = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
@@ -20,7 +20,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/ad/[i
 
 export async function POST(request: Request, { params }: RouteContext<"/api/ad/[id]">) {
   const { id } = await params;
-  if (isAdId(id) && !isBot(request.headers.get("user-agent"))) {
+  if (isAdId(id) && fromOurPage(request) && !isBot(request.headers.get("user-agent"))) {
     // Unknown ids fail the foreign key and are ignored.
     after(() => recordAdEvent(id, "views").catch(() => {}));
   }

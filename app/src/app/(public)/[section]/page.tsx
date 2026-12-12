@@ -17,8 +17,10 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[section]">): Promise<Metadata> {
   const section = getSection((await params).section);
+  // A section with no stories yet (e.g. Opinion) stays out of search results.
+  const empty = section ? (await getLatestStories({ sectionSlug: section.slug, limit: 1 })).length === 0 : false;
   return section
-    ? { title: section.name, description: section.description }
+    ? { title: section.name, description: section.description, ...(empty ? { robots: { index: false, follow: true } } : {}), alternates: { canonical: `/${section.slug}`, types: { "application/rss+xml": [{ url: "/rss.xml", title: "BX News: latest stories" }] } } }
     : {};
 }
 

@@ -1,13 +1,13 @@
 // Browser check of Newsroom → News leads (D-058), against the DEV database.
 // Needs: app built and started on port 3100 (npm run build && npx next start -p 3100 in app/),
 // Microsoft Edge installed, and playwright-core (npm install --no-save playwright-core in app/).
-// Takes one lead (dev only), opens the prefilled draft, saves nothing.
+// Opens a prefilled draft from a lead and saves nothing.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(new URL("../../app/package.json", import.meta.url))("playwright-core");
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const BASE = "http://localhost:3100";
+const BASE = process.env.BASE ?? "http://localhost:3100";
 const creds = readFileSync(fileURLToPath(new URL("../../app/admin-login.local.txt", import.meta.url)), "utf8");
 const field = (name) => creds.match(new RegExp(`^${name}:\\s*(.+)$`, "m"))?.[1].trim();
 
@@ -46,9 +46,9 @@ try {
   check((await firstLink.getAttribute("rel"))?.includes("noopener"), "source links open safely in a new tab");
 
   // Take the first news lead.
-  const newsItem = items.filter({ has: page.getByRole("button", { name: "Write it" }) }).first();
+  const newsItem = items.filter({ has: page.getByRole("link", { name: "Write it" }) }).first();
   const title = (await newsItem.locator("p.font-serif a").innerText()).replace(/\s*↗\s*$/, "").trim();
-  await newsItem.getByRole("button", { name: "Write it" }).click();
+  await newsItem.getByRole("link", { name: "Write it" }).click();
   await page.waitForURL(/\/newsroom\/stories\/new\?lead=/, { timeout: 20000 });
   check(await page.getByText("Started from a news lead").isVisible(), "draft says it came from a lead");
   check((await page.locator("#headline").inputValue()) === title.slice(0, 160), "headline prefilled");
@@ -56,15 +56,19 @@ try {
   const body = await page.locator('input[type=hidden][name="body"]').inputValue();
   check(body.includes("Sources: ") && body.includes('"type":"link"'), "body has linked sources");
 
-  await page.goto(`${BASE}/newsroom/leads?view=taken`);
-  check(await page.getByText(title.slice(0, 40)).first().isVisible(), "lead moved to Being written");
-  check(await page.getByText(/Taken by/).first().isVisible(), "shows who took it");
+  // Only the story form: Next keeps the previous leads page (with its dismiss forms) hidden in the page.
+  const leadInput = page.locator('form:has(#headline) input[type=hidden][name="leadId"]');
+  await leadInput.waitFor({ state: "attached", timeout: 10000 }).catch(() => {});
+  check((await leadInput.count()) === 1, "draft form carries the lead id (linked when saved)");
+  // Opening a draft without saving must not take the lead.
+  await page.goto(`${BASE}/newsroom/leads`);
+  check(await page.getByText(title.slice(0, 40)).first().waitFor({ timeout: 15000 }).then(() => true, () => false), "unsaved draft leaves the lead in New");
 
   // A video lead opens as a bulletin with the YouTube link.
   await page.goto(`${BASE}/newsroom/leads`);
-  const video = page.locator("main li").filter({ has: page.getByRole("button", { name: "Make a bulletin" }) }).first();
+  const video = page.locator("main li").filter({ has: page.getByRole("link", { name: "Make a bulletin" }) }).first();
   if (await video.count()) {
-    await video.getByRole("button", { name: "Make a bulletin" }).click();
+    await video.getByRole("link", { name: "Make a bulletin" }).click();
     await page.waitForURL(/\/newsroom\/stories\/new\?lead=/, { timeout: 20000 });
     check(/youtube\.com\/watch\?v=/.test(await page.locator("#youtube").inputValue()), "bulletin has the YouTube link");
   } else check(true, "no video lead to test (skipped)");

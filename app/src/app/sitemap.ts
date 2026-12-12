@@ -12,7 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed = ["", "/live", "/bulletins", "/latest", "/corrections", "/about", "/about/team", "/contact", "/advertise", "/editorial-policy", "/privacy", "/terms", "/cookies"];
   return [
     ...fixed.map((path) => ({ url: `${base}${path}`, lastModified: now, changeFrequency: path === "" ? ("hourly" as const) : ("weekly" as const), priority: path === "" ? 1 : 0.4 })),
-    ...sections.map((s) => ({ url: `${base}/${s.slug}`, lastModified: now, changeFrequency: "hourly" as const, priority: 0.8 })),
+    // Sections with no stories yet (e.g. Opinion) are left out until they have some.
+    ...sections.filter((s) => stories.some((story) => story.sectionSlug === s.slug)).map((s) => ({ url: `${base}/${s.slug}`, lastModified: now, changeFrequency: "hourly" as const, priority: 0.8 })),
     ...stories.map((s) => ({
       url: `${base}/${s.sectionSlug}/${s.slug}`,
       lastModified: s.updatedPublicAt ?? s.publishedAt ?? now,

@@ -10,6 +10,7 @@ import { Kicker, MostRead, StoryList } from "@/components/story-list";
 import { RichText } from "@/lib/rich-text";
 import { formatEAT } from "@/lib/dates";
 import { PhotoFrame } from "@/components/photo";
+import { captionText } from "@/lib/media";
 import { YouTubePlayer } from "@/components/youtube-player";
 import { shareImagePath } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
@@ -26,8 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: story.seoTitle ?? story.headline,
     description: story.seoDescription ?? story.standfirst ?? undefined,
+    // The story's one main address (D-058 full check: was missing).
+    alternates: { canonical: `/${story.sectionSlug}/${story.slug}`, types: { "application/rss+xml": [{ url: "/rss.xml", title: "BX News: latest stories" }] } },
     openGraph: {
       type: "article",
+      siteName: "BX News",
+      url: `/${story.sectionSlug}/${story.slug}`,
       title: story.headline,
       description: story.standfirst ?? undefined,
       publishedTime: (story.firstPublishedAt ?? story.publishedAt)?.toISOString(),
@@ -156,7 +161,7 @@ async function Story({ params }: { params: Props["params"] }) {
         <figure className="mt-6">
           <PhotoFrame photo={story.photo} sizes="(min-width: 44rem) 42rem, 100vw" priority className="rounded-md" />
           <figcaption className="mt-2 text-sm leading-snug text-slate">
-            {story.photo.caption && <span className="text-ink">{story.photo.caption} </span>}
+            {story.photo.caption && <span className="text-ink">{captionText(story.photo.caption)} </span>}
             <span>Photo: {story.photo.credit}</span>
           </figcaption>
         </figure>

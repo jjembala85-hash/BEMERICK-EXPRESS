@@ -4,7 +4,7 @@
 // passes the photo, looked up from the library by its id.
 import type { ReactNode } from "react";
 import { PhotoFrame } from "@/components/photo";
-import type { Photo } from "@/lib/media";
+import { captionText, type Photo } from "@/lib/media";
 import { BODY_PHOTO_NODE, bodyPhotoId } from "@/lib/body-photos";
 
 /** Photo id → photo, from getBodyPhotos(). */
@@ -18,7 +18,8 @@ export type RichNode = {
   content?: RichNode[];
 };
 
-const SAFE_LINK = /^(https?:\/\/|mailto:|\/)/i;
+// A single "/" is a link on our site; "//site" and "/\site" would leave it.
+const SAFE_LINK = /^(https?:\/\/|mailto:|\/(?![/\\]))/i;
 
 /** Accepts the editor's JSON string; returns a document or null if invalid. */
 export function parseBody(raw: string): RichNode | null {
@@ -102,7 +103,7 @@ function renderNode(node: RichNode, key: number, photos: BodyPhotos): ReactNode 
         <figure key={key} className="my-8">
           <PhotoFrame photo={photo} sizes="(min-width: 44rem) 42rem, 100vw" className="rounded-md" />
           <figcaption className="mt-2 font-sans text-sm leading-snug text-slate">
-            {photo.caption && <span className="text-ink">{photo.caption} </span>}
+            {photo.caption && <span className="text-ink">{captionText(photo.caption)} </span>}
             <span>Photo: {photo.credit}</span>
           </figcaption>
         </figure>

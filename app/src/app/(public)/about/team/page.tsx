@@ -7,6 +7,7 @@ import { getPublicAuthors } from "@/lib/queries/public";
 export const metadata: Metadata = {
   title: "Our team",
   description: "The people who build and run BEMERICK EXPRESS (BX News).",
+  alternates: { canonical: "/about/team" },
 };
 
 export default function TeamPage() {

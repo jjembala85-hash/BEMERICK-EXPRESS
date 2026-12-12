@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getLatestStories, getTag } from "@/lib/queries/public";
+import { getLatestStories, getTag, MIN_TOPIC_STORIES } from "@/lib/queries/public";
 import { StoryList } from "@/components/story-list";
 
 const PAGE_SIZE = 20;
@@ -17,6 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: topic.name,
     description,
     alternates: { canonical: `/topic/${topic.slug}` },
+    // Thin topic pages stay out of search results until they have a few stories.
+    ...(topic.storyCount < MIN_TOPIC_STORIES ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: `${topic.name} · BX News`, description },
   };
 }

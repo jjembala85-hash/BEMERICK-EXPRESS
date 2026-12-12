@@ -395,6 +395,9 @@ async function breakingLink(articleId: string | null, at: number, lang: string) 
 }
 
 /** A topic tag for its public page. Null when the tag does not exist. */
+/** A topic page is offered to search engines only once it has this many stories. */
+export const MIN_TOPIC_STORIES = 3;
+
 export async function getTag(slug: string) {
   await connection();
   return getTagCached(slug);
@@ -404,7 +407,14 @@ async function getTagCached(slug: string) {
   "use cache: remote";
   cachedPublic();
   const [row] = await getDb()
-    .select({ id: tag.id, name: tag.name, slug: tag.slug, description: tag.description })
+    .select({
+      id: tag.id,
+      name: tag.name,
+      slug: tag.slug,
+      description: tag.description,
+      storyCount: sql<number>`(select count(*)::int from ${articleTag} join ${article} on ${article.id} = ${articleTag.articleId}
+        where ${articleTag.tagId} = ${tag.id} and ${article.status} = 'published')`,
+    })
     .from(tag)
     .where(eq(tag.slug, slug))
     .limit(1);
@@ -512,12 +522,15 @@ async function getSitemapExtrasCached(at: number) {
   const db = getDb();
   const [authors, topics] = await Promise.all([
     db.select({ slug: staffProfile.slug, updatedAt: staffProfile.updatedAt }).from(staffProfile).where(eq(staffProfile.isPublic, true)),
+    // Only topics with enough stories to be worth a search result (thin pages hurt with Google/AdSense).
     db
-      .selectDistinct({ slug: tag.slug })
+      .select({ slug: tag.slug })
       .from(tag)
       .innerJoin(articleTag, eq(articleTag.tagId, tag.id))
       .innerJoin(article, eq(article.id, articleTag.articleId))
-      .where(isPublic(at)),
+      .where(isPublic(at))
+      .groupBy(tag.slug)
+      .having(sql`count(*) >= ${MIN_TOPIC_STORIES}`),
   ]);
   return { authors, topics };
 }

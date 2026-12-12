@@ -11,6 +11,18 @@ export function isAdId(value: unknown): value is string {
 }
 
 /** Crawlers, link previews and monitors fetch pages too; they are not readers. */
+/**
+ * Counted only when the browser says the request comes from our own page
+ * (Sec-Fetch-Site, or Origin on older browsers), so other sites cannot
+ * inflate "Most read" or ad figures from their pages.
+ */
+export function fromOurPage(request: Request) {
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  const origin = request.headers.get("origin");
+  return origin !== null && origin === new URL(request.url).origin;
+}
+
 export function isBot(userAgent: string | null) {
   if (!userAgent) return true;
   return /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|monitor|uptime|headless|lighthouse|curl|wget|python|node-fetch|axios/i.test(

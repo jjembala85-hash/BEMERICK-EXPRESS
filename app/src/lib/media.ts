@@ -153,3 +153,9 @@ export function toPhoto(record: PhotoRecord | null): Photo | null {
     caption: record.caption,
   };
 }
+
+/** Caption ready to sit before "Photo: credit": ends with a full stop (or other end mark). */
+export function captionText(caption: string) {
+  const text = caption.trim();
+  return /[.!?…:;)"”’]$/.test(text) ? text : `${text}.`;
+}

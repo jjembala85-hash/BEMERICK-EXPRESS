@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getHomepage, getLiveState, getMostRead, getRunningAds, type StoryCard } from "@/lib/queries/public";
@@ -8,6 +9,10 @@ import { PhotoFrame } from "@/components/photo";
 import { JsonLd } from "@/components/json-ld";
 import { WhatsAppChannelCard } from "@/components/whatsapp-channel";
 import { organization, website } from "@/lib/structured-data";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/rss.xml", title: "BX News: latest stories" }] } },
+};
 
 /** Headlines in the column beside the lead; the rest go in the list further down. */
 const RAIL_COUNT = 5;

@@ -11,7 +11,7 @@ export function NotFoundContent() {
         We can&rsquo;t find that page.
       </h1>
       <p className="mt-4 text-slate">
-        It may have moved, or it hasn&rsquo;t been built yet.
+        It may have moved or been removed.
       </p>
       <Link
         href="/"

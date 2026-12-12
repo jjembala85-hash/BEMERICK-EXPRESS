@@ -7,6 +7,7 @@ import { formatEAT } from "@/lib/dates";
 export const metadata: Metadata = {
   title: "Corrections",
   description: "When BX News gets something wrong, we correct it openly. Every correction is listed here.",
+  alternates: { canonical: "/corrections" },
 };
 
 export default function CorrectionsPage() {

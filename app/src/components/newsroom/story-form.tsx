@@ -34,6 +34,8 @@ export type StoryFormValues = {
   /** "Goes live 17 Nov 2026, 08:00 EAT" for scheduled stories. */
   scheduledLabel?: string;
   legalHold?: boolean;
+  /** News lead this new story was started from (D-058). */
+  leadId?: string;
 };
 
 const inputClass =
@@ -120,6 +122,7 @@ export function StoryForm({
       className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]"
     >
       {values.id && <input type="hidden" name="id" value={values.id} />}
+      {!values.id && values.leadId && <input type="hidden" name="leadId" value={values.leadId} />}
 
       <div className="space-y-5">
         {values.legalHold && (

@@ -74,7 +74,7 @@ So that we know the same day if anything ever starts to cost money:
    - **Amount:** **1** (USD).
 3. **Alert rule:**
    - **Threshold type:** Actual spend. **Threshold:** 1% (one cent).
-   - **Email:** jjemba84@gmail.com (the alerts inbox).
+   - **Email:** the owner's alerts inbox (kept in the owner's notes, not here).
 4. Click **Create**.
 
 ## Step 6 · Stop here: the server is created together on S0 day

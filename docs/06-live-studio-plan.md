@@ -184,7 +184,7 @@ LiveKit runs on our machine. No outside company handles the audio or video, apar
 | **Oracle reclaims the server as idle.** Its rule: over 7 days, 95th-percentile CPU, network **and** memory all under 20%. A studio used a few hours a week will look idle | **High** | Medium | Upgrade the account to Pay-As-You-Go: free resources stay free, and users report this stops reclaiming, though Oracle's page does not say so. Keep the **rebuild script**: a new server in under an hour |
 | Oracle cuts the free tier again (it did in June 2026) | Medium | Medium | Rebuild script works on any Linux VM; paid fallback ~€5–10/month |
 | Oracle sign-up refused, or no free A1 capacity in a nearby region | Medium | Medium | Try another region; paid fallback |
-| Server goes down mid-show | Medium | High | Auto-restart, uptime alerts to jjemba84@gmail.com, YouTube simulcast as backup for big shows, a runbook |
+| Server goes down mid-show | Medium | High | Auto-restart, uptime alerts to the owner's alerts inbox, YouTube simulcast as backup for big shows, a runbook |
 | Guests on weak networks sound bad | High | Medium | Audio first; LiveKit adapts; green-room network check; guests can join from a phone browser |
 | Domain still not bought | Medium | **Blocks public shows** | Staff tests on DuckDNS and the `r2.dev` address; public shows only once the domain is on Cloudflare (Q-001) |
 | Video mixing needs 4 cores | High | Low | Browser mixing (B), a paid server, or video stays on YouTube |

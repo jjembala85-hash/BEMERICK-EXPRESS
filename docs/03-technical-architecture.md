@@ -29,11 +29,11 @@
 | Domain | `bemerickexpress.org` via **Cloudflare Registrar** | **~US$10–15 / year** | Sold at wholesale cost with no markup; the only unavoidable cost |
 
 **Total: US$0/month + about US$10–15/year for the domain.**
-Until the domain is bought, the site runs on a free `*.workers.dev` address.
+The site runs at `https://bemerickexpress.org` (bought 7 Dec 2026, D-053), hosted on Vercel until the move to our own server (D-056).
 
 ### About the domain
 - **Recommended:** `bemerickexpress.org`. It's global, trusted and matches the masthead.
-- **Optional later:** `bemerickexpress.co.ug` / `bxnews.co.ug` (from a Ugandan registrar, usually more expensive per year) redirecting to the `.com`. This protects the brand locally.
+- **Optional later:** `bemerickexpress.co.ug` / `bxnews.co.ug` (from a Ugandan registrar, usually more expensive per year) redirecting to the `.org`. This protects the brand locally.
 - Check availability in the Cloudflare dashboard → *Domain Registration*. Buy it **before** announcing the name publicly.
 - Free domains (e.g. `.tk`-style) are **not** suitable for a professional publication: they are often blocked, flagged as spam, or reclaimed.
 
@@ -235,7 +235,7 @@ Launch with **Admin** (D-010). **Editor** and **Writer** exist from day one so s
 | Secrets | In Cloudflare Worker secrets and `.env.local` (git-ignored). Separate dev and prod values. Nothing secret uses a `NEXT_PUBLIC_` prefix |
 | Database | Separate Neon branches: `dev` and `main` (prod). The app connects with a role that cannot drop tables; migrations use a separate owner role |
 | Uploads | Only JPEG/PNG/WebP, max 10 MB, re-encoded to WebP (strips location/EXIF data that could expose sources), random file names |
-| Web | HTTPS only (HSTS), Content-Security-Policy, rate-limit login (Cloudflare WAF free rules), CSRF protection (built into Better Auth / server actions) |
+| Web | HTTPS only (HSTS); security headers on every page: no framing by other sites (`frame-ancestors 'none'`, `X-Frame-Options: DENY`), `nosniff`, `Referrer-Policy`, `Permissions-Policy` (`app/next.config.ts`, 12 Dec 2026); sign-in limits in the database (D-042); CSRF protection built into server actions. A full script Content-Security-Policy is not set yet (would have to allow AdSense and YouTube) |
 | Audit | Login, publish, unpublish, role change, homepage change, breaking alert are all written to `audit_log` |
 | Backups | Neon's built-in restore window **plus** a nightly `pg_dump` via GitHub Actions to a private R2 bucket (keep 30 days). **Test a restore monthly** |
 | Bots | `/newsroom` blocked in robots and returns `noindex`; Cloudflare Bot Fight Mode on |
@@ -258,7 +258,7 @@ Launch with **Admin** (D-010). **Editor** and **Writer** exist from day one so s
 | Environment | URL | Database | Purpose |
 |-------------|-----|----------|---------|
 | Local | `localhost:3000` | Neon branch `dev` | Development |
-| Preview | `*.workers.dev` (per branch) | Neon branch `dev` | Test before going live |
+| Preview | Vercel preview address (per branch) | Neon branch `dev` | Test before going live |
 | Production | `bemerickexpress.org` | Neon branch `main` | The real site |
 
 ---
@@ -268,7 +268,7 @@ Launch with **Admin** (D-010). **Editor** and **Writer** exist from day one so s
 | Stage | Trigger | Monthly cost (approx., verify) |
 |-------|---------|-------------------------------|
 | **Start** | Development + launch | **$0** (+ domain ~$10–15/yr) |
-| **Growing** | Free-plan request/CPU limits hit, or spike Plan B | Cloudflare Workers Paid **~$5** |
+| **Growing** | Free-plan limits hit (Vercel Hobby, Neon Free 100 compute-hours a month) | Own server (D-056) and/or Neon Launch (pay per use) |
 | **Established** | DB > free storage/compute, need longer restore window | + Neon paid plan (usage-based, typically from **~$5–20**) |
 | **Scale** | 1M+ monthly visits, newsletter at volume | + email plan (~$20), R2 beyond free tier (cents per GB) |
 

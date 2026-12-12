@@ -6,7 +6,7 @@ const { chromium } = createRequire(new URL("../../app/package.json", import.meta
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const BASE = "http://localhost:3100";
+const BASE = process.env.BASE ?? "http://localhost:3100";
 const creds = readFileSync(fileURLToPath(new URL("../../app/admin-login.local.txt", import.meta.url)), "utf8");
 const field = (name) => creds.match(new RegExp(`^${name}:\\s*(.+)$`, "m"))?.[1].trim();
 const email = field("Email");

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
     : { index: false, follow: false },
   alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: "BX News: latest stories" }] } },
+  openGraph: { siteName: "BX News", type: "website", locale: "en_UG" },
   // Proves site ownership to AdSense (D-049). A meta tag only: no script, no cookies.
   ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
 };

@@ -15,6 +15,7 @@ import {
   auditLog,
   editorialNote,
   media,
+  newsLead,
   section,
   staffProfile,
 } from "@/db/schema";
@@ -341,6 +342,8 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
       .where(eq(staffProfile.userId, staff.id))
       .limit(1);
 
+    // Started from a news lead (D-058): the lead now points at this story.
+    const leadId = String(formData.get("leadId") ?? "");
     await db.batch([
       db.insert(article).values({
         id: articleId,
@@ -362,6 +365,15 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
       ...(profile ? [db.insert(articleAuthor).values({ articleId, staffId: staff.id, position: 0 })] : []),
       ...tagRows(),
       ...revisionInsert(),
+      ...(UUID.test(leadId)
+        ? [
+            db
+              .update(newsLead)
+              .set({ status: "taken", takenBy: staff.id, articleId })
+              .where(and(eq(newsLead.id, leadId), ne(newsLead.status, "dismissed"))),
+            db.insert(auditLog).values({ actorId: staff.id, action: "lead.take", entity: "news_lead", entityId: leadId, details: { articleId } }),
+          ]
+        : []),
       db.insert(auditLog).values({
         actorId: staff.id,
         action: action ? `article.create_and_${action}` : "article.create",
