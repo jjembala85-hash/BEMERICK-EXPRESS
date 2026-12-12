@@ -110,7 +110,7 @@ function cleanUrl(raw: string | null): string | null {
 }
 
 /** Betting tips, horoscopes and similar pages are not news. */
-const JUNK = /(predictions?|betting|odds|tips and|free tips|horoscopes?|lottery|jackpot|live stream free|how to watch)/i;
+const JUNK = /\b(predictions?|betting|odds|free tips|horoscopes?|lottery|jackpot|how to watch)\b/i;
 
 const SOCIAL = /^(facebook|youtube|x|twitter|tiktok|instagram|linkedin|threads|reddit)(\.com)?$/i;
 
