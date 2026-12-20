@@ -35,6 +35,7 @@ export default async function StoriesPage() {
       sectionName: section.name,
       sectionSlug: section.slug,
       author: user.name,
+      isOriginal: article.isOriginal,
       // Made by the news bot from a lead and not yet saved by anyone (D-061).
       botDraft: sql<boolean>`(${article.status} = 'draft' and exists (select 1 from news_lead nl where nl.article_id = ${article.id} and nl.status = 'new'))`,
     })
@@ -77,6 +78,9 @@ export default async function StoriesPage() {
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
+                {r.isOriginal && (
+                  <span className="rounded bg-brand px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">BX Original</span>
+                )}
                 <span className={`rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${statusStyle[r.status] ?? "bg-mist text-ink"}`}>
                   {isStatus(r.status) ? statusLabels[r.status] : r.status}
                 </span>

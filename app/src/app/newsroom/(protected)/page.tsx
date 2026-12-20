@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, gte, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { article, articleTranslation } from "@/db/schema";
 import { requireStaff } from "@/lib/session";
@@ -31,7 +31,16 @@ export default async function NewsroomDashboard() {
   const mine = (status: Status) =>
     reviewer ? eq(article.status, status) : and(eq(article.status, status), eq(article.createdBy, staff.id));
 
-  const [counts, sentBack] = await Promise.all([
+  // BX Originals (D-062): share of stories first published in the last 7 and 30 days, whole newsroom.
+  const originalsSince = async (days: number) => {
+    const [row] = await db
+      .select({ total: count(), originals: count(sql`case when ${article.isOriginal} then 1 end`) })
+      .from(article)
+      .where(and(eq(article.status, "published"), gte(article.firstPublishedAt, sql`now() - make_interval(days => ${days})`)));
+    return { days, total: row?.total ?? 0, originals: row?.originals ?? 0 };
+  };
+
+  const [counts, sentBack, originals] = await Promise.all([
     Promise.all(
       tiles.map(async (t) => {
         const [row] = await db.select({ n: count() }).from(article).where(mine(t.status));
@@ -45,6 +54,7 @@ export default async function NewsroomDashboard() {
       .where(and(eq(article.status, "changes_requested"), eq(article.createdBy, staff.id)))
       .orderBy(desc(article.updatedAt))
       .limit(20),
+    Promise.all([originalsSince(7), originalsSince(30)]),
   ]);
   const waiting = counts.find((c) => c.status === "in_review")?.n ?? 0;
   const now = new Date();
@@ -119,6 +129,27 @@ export default async function NewsroomDashboard() {
           );
         })}
       </div>
+
+      <section aria-labelledby="originals-heading" className="mt-8 rounded-lg border border-mist bg-surface p-5">
+        <h2 id="originals-heading" className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
+          BX Originals · whole newsroom
+        </h2>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          {originals.map((o) => (
+            <div key={o.days}>
+              <p className="font-serif text-3xl font-bold text-ink">
+                {o.total ? `${Math.round((o.originals / o.total) * 100)}%` : "–"}
+              </p>
+              <p className="mt-1 text-sm text-slate">
+                {o.originals} of {o.total} {o.total === 1 ? "story" : "stories"} published in the last {o.days} days
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-slate">
+          Stories BX reported itself: own interviews, reporter at the scene, own documents, data or photos. Google’s ad review looks for original work.
+        </p>
+      </section>
     </>
   );
 }

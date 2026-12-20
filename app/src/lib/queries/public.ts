@@ -263,6 +263,7 @@ async function getStoryCached(at: number, sectionSlug: string, slug: string, lan
       firstPublishedAt: article.firstPublishedAt,
       updatedPublicAt: article.updatedPublicAt,
       youtubeVideoId: article.youtubeVideoId,
+      isOriginal: article.isOriginal,
     })
     .from(article)
     .innerJoin(articleTranslation, eq(articleTranslation.articleId, article.id))

@@ -10,13 +10,15 @@ const typeLabels: Record<string, string> = {
   bulletin: "▶ Bulletin",
 };
 
-export function Kicker({ section, type }: { section: string; type?: string }) {
+export function Kicker({ section, type, original }: { section: string; type?: string; original?: boolean }) {
   const label = type ? typeLabels[type] : undefined;
   return (
-    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-slate">
+    <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-slate">
       <span className="inline-block h-3.5 w-1 bg-crane-gold" aria-hidden />
       {section}
       {label && <span className="text-lake-ink">· {label}</span>}
+      {/* BX did the reporting itself (D-062). */}
+      {original && <span className="rounded-sm bg-brand px-1.5 py-0.5 text-[0.65rem] tracking-[0.12em] text-white">BX Original</span>}
     </p>
   );
 }

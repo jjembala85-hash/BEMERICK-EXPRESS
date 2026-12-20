@@ -51,6 +51,7 @@ export default async function EditStoryPage({
       sectionId: article.primarySectionId,
       createdBy: article.createdBy,
       legalHold: article.legalHold,
+      isOriginal: article.isOriginal,
       youtubeVideoId: article.youtubeVideoId,
       firstPublishedAt: article.firstPublishedAt,
       scheduledAt: article.scheduledAt,
@@ -167,6 +168,7 @@ export default async function EditStoryPage({
           body: story.body,
           slugLocked: Boolean(story.firstPublishedAt) || story.status === "scheduled",
           legalHold: story.legalHold,
+          original: story.isOriginal,
           tags: tagText,
           youtube: story.youtubeVideoId ? watchUrl(story.youtubeVideoId) : "",
           scheduledLabel:

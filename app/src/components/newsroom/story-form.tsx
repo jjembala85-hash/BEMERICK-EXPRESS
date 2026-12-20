@@ -14,6 +14,7 @@ import {
 import { RichTextEditor } from "./rich-text-editor";
 import { LeadPhoto, type LeadPhotoValue } from "./lead-photo";
 import { TagField } from "./tag-field";
+import { OriginalityCheck } from "./originality-check";
 import { submitWithoutReset } from "@/lib/forms";
 
 export type StoryFormValues = {
@@ -36,6 +37,8 @@ export type StoryFormValues = {
   legalHold?: boolean;
   /** News lead this new story was started from (D-058). */
   leadId?: string;
+  /** BX did the reporting itself (D-062). */
+  original?: boolean;
 };
 
 const inputClass =
@@ -249,6 +252,22 @@ export function StoryForm({
             ))}
           </div>
 
+          <label className="mt-4 flex items-start gap-2 border-t border-mist pt-4 text-sm text-ink">
+            <input
+              type="checkbox"
+              name="original"
+              defaultChecked={values.original}
+              disabled={!editable}
+              className="mt-0.5 size-4 shrink-0 accent-[var(--color-brand)]"
+            />
+            <span>
+              <span className="font-semibold">BX Original</span>
+              <span className="mt-0.5 block text-xs text-slate">
+                Tick only if BX did the reporting: our own interviews, our reporter at the scene, our own documents, data or photos. Not for stories rewritten from other outlets.
+              </span>
+            </span>
+          </label>
+
           {needsChecklist && (
             <fieldset className="mt-4 border-t border-mist pt-4">
               <legend className="text-sm font-semibold text-ink">Before publishing, confirm:</legend>
@@ -370,6 +389,8 @@ export function StoryForm({
           </div>
         </fieldset>
         </div>
+
+        <OriginalityCheck articleId={values.id} />
       </aside>
     </form>
   );

@@ -124,6 +124,8 @@ export const article = pgTable(
     leadMediaId: uuid("lead_media_id").references(() => media.id),
     youtubeVideoId: text("youtube_video_id"),
     legalHold: boolean("legal_hold").notNull().default(false),
+    /** BX did the reporting itself (D-062): own interviews, scene, documents, data or photos. */
+    isOriginal: boolean("is_original").notNull().default(false),
     createdBy: text("created_by")
       .notNull()
       .references(() => user.id),

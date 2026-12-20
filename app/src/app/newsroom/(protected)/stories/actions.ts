@@ -103,6 +103,7 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
         status: string;
         createdBy: string;
         legalHold: boolean;
+        isOriginal: boolean;
         firstPublishedAt: Date | null;
       }
     | undefined;
@@ -114,6 +115,7 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
         status: article.status,
         createdBy: article.createdBy,
         legalHold: article.legalHold,
+        isOriginal: article.isOriginal,
         firstPublishedAt: article.firstPublishedAt,
       })
       .from(article)
@@ -178,6 +180,7 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
         slugInput: string;
         tags: TagInput[];
         youtubeVideoId: string | null;
+        isOriginal: boolean;
       }
     | undefined;
   if (editable) {
@@ -221,7 +224,8 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
         leadMediaId = await importYouTubeStill(youtubeVideoId, staff.id, headline);
       }
     }
-    content = { headline, standfirst, body, sectionId: sectionRow.id, type, leadMediaId, slugInput, tags: parsedTags.tags, youtubeVideoId };
+    const isOriginal = formData.get("original") === "on";
+    content = { headline, standfirst, body, sectionId: sectionRow.id, type, leadMediaId, slugInput, tags: parsedTags.tags, youtubeVideoId, isOriginal };
   }
 
   // A standfirst is needed before a story goes to an editor or to readers.
@@ -371,6 +375,7 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
         primarySectionId: content.sectionId,
         leadMediaId: content.leadMediaId,
         youtubeVideoId: content.youtubeVideoId,
+        isOriginal: content.isOriginal,
         createdBy: staff.id,
         ...statusChange,
       }),
@@ -399,7 +404,11 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
         action: action ? `article.create_and_${action}` : "article.create",
         entity: "article",
         entityId: articleId,
-        details: { headline: content.headline, ...(goesPublic ? { checklist: "all items confirmed" } : {}) },
+        details: {
+          headline: content.headline,
+          ...(content.isOriginal ? { original: true } : {}),
+          ...(goesPublic ? { checklist: "all items confirmed" } : {}),
+        },
       }),
     ]);
     publicContentChanged();
@@ -416,6 +425,7 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
               primarySectionId: content.sectionId,
               leadMediaId: content.leadMediaId,
               youtubeVideoId: content.youtubeVideoId,
+              isOriginal: content.isOriginal,
             }
           : {}),
         ...statusChange,
@@ -442,6 +452,18 @@ export async function saveStory(_prev: StoryState, formData: FormData): Promise<
       : []),
     ...(note && action
       ? [db.insert(editorialNote).values({ articleId, authorId: staff.id, kind: action, body: note })]
+      : []),
+    // Readers see the BX Original label, so who set or removed it stays on record (D-062).
+    ...(content && content.isOriginal !== existing.isOriginal
+      ? [
+          db.insert(auditLog).values({
+            actorId: staff.id,
+            action: content.isOriginal ? "article.original_on" : "article.original_off",
+            entity: "article",
+            entityId: articleId,
+            details: { status: ctx.status },
+          }),
+        ]
       : []),
     ...(auditAction
       ? [

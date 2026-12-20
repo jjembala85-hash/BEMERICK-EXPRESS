@@ -105,7 +105,7 @@ async function Story({ params }: { params: Props["params"] }) {
         </nav>
       </div>
 
-      <Kicker section={story.sectionName} type={story.type} />
+      <Kicker section={story.sectionName} type={story.type} original={story.isOriginal} />
       <h1 className="mt-2 font-serif text-[1.9rem] font-bold leading-tight text-ink sm:text-[2.6rem]">
         {story.headline}
       </h1>
